@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "strategy_version": "V2.1",
-  "signal_date": "2026-12-05",
-  "generated_at": "2026-12-05T16:15:11+08:00",
+  "signal_date": "2026-12-06",
+  "generated_at": "2026-12-06T15:59:14+08:00",
   "vix": 21.67,
   "vix_market_date": "2026-12-04",
   "vix_source": "Cboe VIX历史收盘数据",
