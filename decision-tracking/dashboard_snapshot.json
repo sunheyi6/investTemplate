@@ -2,16 +2,16 @@
   "meta": {
     "template_version": "V5.5.12",
     "engine_version": "V3.1",
-    "generated_at": "2026-12-03 10:28:10",
-    "latest_trade_date": "2026-12-03"
+    "generated_at": "2026-12-07 22:01:07",
+    "latest_trade_date": "2026-12-07"
   },
   "portfolio": {
     "initial_capital": 500000.0,
-    "cash": 43303.0,
-    "market_value": 346738.0,
-    "net_value": 390041.0,
-    "total_return_pct": -21.9918,
-    "position_ratio_pct": 69.3476,
+    "cash": 41553.0,
+    "market_value": 344450.0,
+    "net_value": 386003.0,
+    "total_return_pct": -22.7994,
+    "position_ratio_pct": 68.89,
     "positions": [
       {
         "name": "中国食品",
@@ -24,7 +24,7 @@
         "market_value": 40300.0,
         "unrealized": 0.0,
         "sell_trigger": 5.31,
-        "weight_pct": 10.3322,
+        "weight_pct": 10.4403,
         "status": "占位"
       },
       {
@@ -34,25 +34,25 @@
         "shares": 41000,
         "avg_cost": 2.532073,
         "close": 1.82,
-        "change_pct": -0.274,
+        "change_pct": 0.831,
         "market_value": 74620.0,
         "unrealized": -29194.99,
         "sell_trigger": 4.5,
-        "weight_pct": 19.1313,
+        "weight_pct": 19.3315,
         "status": "实时"
       },
       {
         "name": "京投交通科技",
         "code": "01522",
         "ticker": "1522.HK",
-        "shares": 418000,
-        "avg_cost": 0.276846,
-        "close": 0.181,
-        "change_pct": 1.6854,
-        "market_value": 75658.0,
-        "unrealized": -40063.63,
+        "shares": 428000,
+        "avg_cost": 0.274466,
+        "close": 0.175,
+        "change_pct": -1.6854,
+        "market_value": 74900.0,
+        "unrealized": -42571.45,
         "sell_trigger": 0.6,
-        "weight_pct": 19.3974,
+        "weight_pct": 19.404,
         "status": "实时"
       },
       {
@@ -61,12 +61,12 @@
         "ticker": "3320.HK",
         "shares": 17000,
         "avg_cost": 5.227059,
-        "close": 4.48,
-        "change_pct": -1.1038,
-        "market_value": 76160.0,
-        "unrealized": -12700.0,
+        "close": 4.39,
+        "change_pct": 0.8037,
+        "market_value": 74630.0,
+        "unrealized": -14230.01,
         "sell_trigger": 9.0,
-        "weight_pct": 19.5262,
+        "weight_pct": 19.334,
         "status": "实时"
       },
       {
@@ -76,11 +76,11 @@
         "shares": 250000,
         "avg_cost": 0.432,
         "close": 0.32,
-        "change_pct": 0.0,
+        "change_pct": -1.5385,
         "market_value": 80000.0,
         "unrealized": -28000.0,
         "sell_trigger": 1.0,
-        "weight_pct": 20.5107,
+        "weight_pct": 20.7252,
         "status": "实时"
       }
     ]
@@ -276,9 +276,30 @@
       "shares": 4000,
       "amount": 716.0,
       "reason": "加仓：当前价 0.179 低于成本价 0.278 的95%（0.264），触发回撤加仓策略"
+    },
+    {
+      "date": "2026-12-07",
+      "ticker": "1522.HK",
+      "name": "京投交通科技",
+      "action": "BUY_ADD",
+      "price": 0.175,
+      "shares": 10000,
+      "amount": 1750.0,
+      "reason": "加仓：当前价 0.175 低于成本价 0.277 的95%（0.263），触发回撤加仓策略"
     }
   ],
   "grouped_trades": {
+    "2026-12-07": [
+      {
+        "ticker": "1522.HK",
+        "name": "京投交通科技",
+        "action": "BUY_ADD",
+        "price": 0.175,
+        "shares": 10000,
+        "amount": 1750.0,
+        "reason": "加仓：当前价 0.175 低于成本价 0.277 的95%（0.263），触发回撤加仓策略"
+      }
+    ],
     "2026-12-02": [
       {
         "ticker": "1522.HK",
