@@ -2,16 +2,16 @@
   "meta": {
     "template_version": "V5.5.12",
     "engine_version": "V3.1",
-    "generated_at": "2026-12-07 23:01:29",
-    "latest_trade_date": "2026-12-07"
+    "generated_at": "2026-12-09 23:35:30",
+    "latest_trade_date": "2026-12-09"
   },
   "portfolio": {
     "initial_capital": 500000.0,
     "cash": 41553.0,
-    "market_value": 344450.0,
-    "net_value": 386003.0,
-    "total_return_pct": -22.7994,
-    "position_ratio_pct": 68.89,
+    "market_value": 346190.0,
+    "net_value": 387743.0,
+    "total_return_pct": -22.4514,
+    "position_ratio_pct": 69.238,
     "positions": [
       {
         "name": "中国食品",
@@ -24,7 +24,7 @@
         "market_value": 40300.0,
         "unrealized": 0.0,
         "sell_trigger": 5.31,
-        "weight_pct": 10.4403,
+        "weight_pct": 10.3935,
         "status": "占位"
       },
       {
@@ -33,12 +33,12 @@
         "ticker": "0882.HK",
         "shares": 41000,
         "avg_cost": 2.532073,
-        "close": 1.82,
-        "change_pct": 0.831,
-        "market_value": 74620.0,
-        "unrealized": -29194.99,
+        "close": 1.85,
+        "change_pct": 0.271,
+        "market_value": 75850.0,
+        "unrealized": -27964.99,
         "sell_trigger": 4.5,
-        "weight_pct": 19.3315,
+        "weight_pct": 19.5619,
         "status": "实时"
       },
       {
@@ -48,11 +48,11 @@
         "shares": 428000,
         "avg_cost": 0.274466,
         "close": 0.175,
-        "change_pct": -1.6854,
+        "change_pct": 1.7442,
         "market_value": 74900.0,
         "unrealized": -42571.45,
         "sell_trigger": 0.6,
-        "weight_pct": 19.404,
+        "weight_pct": 19.3169,
         "status": "实时"
       },
       {
@@ -61,12 +61,12 @@
         "ticker": "3320.HK",
         "shares": 17000,
         "avg_cost": 5.227059,
-        "close": 4.39,
-        "change_pct": 0.8037,
-        "market_value": 74630.0,
-        "unrealized": -14230.01,
+        "close": 4.42,
+        "change_pct": 0.0,
+        "market_value": 75140.0,
+        "unrealized": -13720.0,
         "sell_trigger": 9.0,
-        "weight_pct": 19.334,
+        "weight_pct": 19.3788,
         "status": "实时"
       },
       {
@@ -80,7 +80,7 @@
         "market_value": 80000.0,
         "unrealized": -28000.0,
         "sell_trigger": 1.0,
-        "weight_pct": 20.7252,
+        "weight_pct": 20.6322,
         "status": "实时"
       }
     ]
