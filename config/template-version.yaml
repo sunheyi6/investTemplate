@@ -1,8 +1,8 @@
 template:
   id: "V5.5.24"
-  name: "分红优先、量化准入与现金负债分级版"
-  updated: "2026-10-10"
-  revision: "2026-10-10-r7"
+  name: "三类投资策略与历史低位筛选版"
+  updated: "2026-12-13"
+  revision: "2026-12-13-r8"
   data_schema_version: "V5.5.24.2"
   entrypoint: "analysis-template.md"
   chapter_dir: "template/"
@@ -10,6 +10,9 @@ template:
   archive_dir: "archive/templates/"
 
 policy:
+  index_and_portfolio_source: "template/14-指数投资与组合配置.md"
+  stock_price_filter_source: "template/06-估值与安全边际.md#historical-entry"
+
   valuation_source_of_truth: "template/06-估值与安全边际.md"
   rerating_analysis_source: "template/06-估值与安全边际.md#rerating-analysis"
   decision_feedback_source: "template/07-决策流程与持仓管理.md#decision-feedback"
@@ -27,6 +30,17 @@ policy:
   liability_cash_classification_source: "template/00-报告输出契约.md"
   a_share_diff_valuation_source: "template/06-估值与安全边际.md#60a-a股港股差异化估值标准v5511新增v5524-r3确认当前有效"
 
+strategy:
+  stock: "防御价值型个股"
+  long_term_index: "长期复利型指数"
+  contrarian_index: "逆向价值型指数"
+  index_uses_stock_position_cap: false
+  stock_entry_preference:
+    price_percentile_max: {5y: 0.20, 10y: 0.30}
+    valuation_percentile_max_when_applicable: 0.30
+    preferred_net_cash_to_market_cap: [0.40, 0.50]  # 超过50%不排除
+
+# 以下公司财务与持仓规则适用于个股，指数按第十四章。
 rules:
   primary_framework_required: true
   secondary_framework_optional: true

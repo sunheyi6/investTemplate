@@ -2,7 +2,7 @@ import { defineConfig } from 'vitepress'
 
 export default defineConfig({
   title: '投资分析模板',
-  description: '港股/A股个股投资分析框架 V5.5.20',
+  description: '指数与个股投资分析框架 V5.5.24-r8',
   lang: 'zh-CN',
   
   // 忽略的死链（有些文件可能临时不存在）
@@ -55,7 +55,7 @@ export default defineConfig({
           text: '📋 投资分析模板',
           collapsed: false,
           items: [
-            { text: '个股分析标准模版', link: '/analysis-template' },
+            { text: '投资分析模板', link: '/analysis-template' },
             { text: '00-报告输出契约', link: '/template/00-报告输出契约' },
             { text: '01-数据核查与地缘政治排除', link: '/template/01-数据核查与地缘政治排除' },
             { text: '02-央国企筛选与流派识别', link: '/template/02-央国企筛选与流派识别' },
@@ -70,7 +70,8 @@ export default defineConfig({
             { text: '11-ST套利与特殊事件策略', link: '/template/11-ST套利与特殊事件策略' },
             { text: '11-ST重组策略', link: '/template/11-ST重组策略' },
             { text: '12-扩张期消费品牌分析框架', link: '/template/12-扩张期消费品牌分析框架' },
-            { text: '13-消费分层与AI时代防御框架', link: '/template/13-消费分层与AI时代防御框架' }
+            { text: '13-消费分层与AI时代防御框架', link: '/template/13-消费分层与AI时代防御框架' },
+            { text: '14-指数投资与组合配置', link: '/template/14-指数投资与组合配置' }
           ]
         },
         {
@@ -204,7 +205,7 @@ export default defineConfig({
     // 页脚
     footer: {
       message: '基于 Apache License 2.0 开源协议',
-      copyright: 'Copyright © 2026 投资分析模板 V5.5.20'
+      copyright: 'Copyright © 2026 投资分析模板 V5.5.24-r8'
     },
     
     // 大纲显示级别

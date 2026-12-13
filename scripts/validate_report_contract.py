@@ -24,6 +24,12 @@ R7_REVISION_PATTERN = re.compile(
     r"(?:2026-10-10-r7|V5\.5\.24-r7)",
     re.IGNORECASE,
 )
+R8_REVISION_PATTERN = re.compile(r"(?:2026-12-13-r8|V5\.5\.24-r8)\b", re.IGNORECASE)
+STRATEGY_ROW = re.compile(r"^\s*\|[ \t]*投资策略[ \t]*\|[ \t]*([^|\n]+)\|", re.MULTILINE)
+INDEX_FIELDS = (
+    "数据截止日", "编制规则", "回报来源", "历史位置", "产品折溢价",
+    "组合风险预算", "执行计划", "证伪条件", "下次复核日",
+)
 
 
 @dataclass
@@ -94,23 +100,31 @@ def audit_report(path: Path, current_version: str) -> ReportAudit:
     if len(nonempty_lines) < 2 or "**一句话结论**：" not in nonempty_lines[1]:
         audit.errors.append("H1后的首个正文行必须是一句话结论")
 
-    for label, pattern in REQUIRED_PATTERNS.items():
+    # Only an explicit, unambiguous index strategy replaces company checks.
+    r8 = R8_REVISION_PATTERN.search(text)
+    if r8:
+        strategies = [value.strip() for value in STRATEGY_ROW.findall(text)]
+        if strategies in (["长期复利型指数"], ["逆向价值型指数"]):
+            for label in INDEX_FIELDS:
+                if not re.search(rf"(?m)^[ \t]*\|[ \t]*{label}[ \t]*\|[ \t]*[^|\s]", text):
+                    audit.errors.append(f"缺少{label}")
+            return audit
+        if strategies != ["防御价值型个股"]:
+            audit.errors.append("投资策略缺失、重复或无效")
+        for label in ("历史价格分位", "估值分位", "低位偏好", "企业所有者判断"):
+            if label not in text:
+                audit.errors.append(f"缺少{label}")
+
+    # Revision markers opt into cumulative field checks, not financial validation.
+    patterns = REQUIRED_PATTERNS.copy()
+    if r8 or R7_REVISION_PATTERN.search(text):
+        patterns.update(R7_REQUIRED_TEXT_PATTERNS)
+        patterns.update(R6_REQUIRED_TEXT_PATTERNS)
+    elif R6_REVISION_PATTERN.search(text):
+        patterns.update(R6_REQUIRED_TEXT_PATTERNS)
+    for label, pattern in patterns.items():
         if not pattern.search(text):
             audit.errors.append(f"缺少{label}")
-
-    # r6 is opt-in by explicit revision marker so existing reports can be
-    # migrated on their normal review cycle.  This is a textual presence
-    # check only; numerical and analytical quality require human/data checks.
-    if audit.current and (
-        R6_REVISION_PATTERN.search(text) or R7_REVISION_PATTERN.search(text)
-    ):
-        for label, pattern in R6_REQUIRED_TEXT_PATTERNS.items():
-            if not pattern.search(text):
-                audit.errors.append(f"缺少{label}")
-    if audit.current and R7_REVISION_PATTERN.search(text):
-        for label, pattern in R7_REQUIRED_TEXT_PATTERNS.items():
-            if not pattern.search(text):
-                audit.errors.append(f"缺少{label}")
     return audit
 
 

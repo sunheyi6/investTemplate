@@ -1,0 +1,62 @@
+template:
+  id: "V5.5.24"
+  name: "分红优先、量化准入与现金负债分级版"
+  updated: "2026-10-10"
+  revision: "2026-10-10-r7"
+  data_schema_version: "V5.5.24.2"
+  entrypoint: "analysis-template.md"
+  chapter_dir: "template/"
+  changelog: "docs/CHANGELOG.md"
+  archive_dir: "archive/templates/"
+
+policy:
+  valuation_source_of_truth: "template/06-估值与安全边际.md"
+  rerating_analysis_source: "template/06-估值与安全边际.md#rerating-analysis"
+  decision_feedback_source: "template/07-决策流程与持仓管理.md#decision-feedback"
+  report_contract: "template/00-报告输出契约.md"
+  data_validation_schema: "config/data_validation_template.yaml"
+  data_validation_script: "scripts/validate_data.py"
+  capital_nutrient_test_source: "template/01-数据核查与地缘政治排除.md"
+  historical_price_anchor_source: "template/06-估值与安全边际.md"
+  watchlist_card_source: "template/07-决策流程与持仓管理.md"
+  top_tier_rule_source: "template/07-决策流程与持仓管理.md#70a-顶格标的判定与配置v5524-r3新增"
+  top_tier_flow_guide: "analysis-template.md#05-顶格标的判定v5524-r3新增"
+  dividend_first_policy_source: "analysis-template.md#dividend-first-policy"
+  dividend_first_detail_source: "template/06-估值与安全边际.md#dividend-first-policy"
+  quantitative_entry_gate_source: "template/06-估值与安全边际.md#一级量化准入与回报分档v5524-r7"
+  liability_cash_classification_source: "template/00-报告输出契约.md"
+  a_share_diff_valuation_source: "template/06-估值与安全边际.md#60a-a股港股差异化估值标准v5511新增v5524-r3确认当前有效"
+
+rules:
+  primary_framework_required: true
+  secondary_framework_optional: true
+  surface_pe_and_ttm_required_when_applicable: true
+  disclosure_aware_ttm_required: true
+  valuation_currency_and_fx_required: true
+  reported_fcf_and_maintenance_fcf_separate: true
+  cash_return_dashboard_required: true
+  multi_period_fcf_required_when_available: true
+  immediate_cash_availability_required: true
+  position_limit_source: "template/07-决策流程与持仓管理.md"
+  shareholder_relationship_required: true
+  star_market_and_chinext_default_exclusion: true
+  historical_price_anchor_forbidden: true
+  watchlist_card_projection_only: true
+  top_tier_position_rule_enabled: true
+  # r6分红优先门槛：只适用于普通经营公司的收息新买入/顶格路径
+  pure_income_new_buy_tax_after_ordinary_dividend_yield_min: 0.05
+  pure_income_attractive_tax_after_ordinary_dividend_yield_range: "0.08-0.10"
+  special_dividend_excluded_from_sustainable_yield: true
+  top_tier_distribution_gate_enabled: true
+  top_tier_tax_after_ordinary_dividend_yield_min: 0.05
+  top_tier_cross_period_actual_fcf_to_ordinary_dividend_min: 1.0
+  top_tier_net_cash_100pct_required: false
+  existing_holding_forced_sell_on_price_yield_below_5: false
+  quantitative_entry_gate_enabled: true
+  ttm_earnings_yield_min: 0.10
+  immediate_net_cash_to_market_cap_min: 0.20
+  strong_net_cash_to_market_cap_min: 0.30
+  financing_cash_obligations_to_market_cap_max_for_entry: 0.05
+  valuation_pe_and_earnings_yield_are_one_gate: true
+  rank_by_gate_status_not_condition_count: true
+  operating_contract_liabilities_are_not_financial_debt: true

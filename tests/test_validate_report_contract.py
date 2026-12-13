@@ -13,6 +13,27 @@ class ReportContractTests(unittest.TestCase):
         path.write_text(text, encoding="utf-8")
         return path
 
+    def test_r8_index_strategies_use_product_and_portfolio_checks(self):
+        template = Path(__file__).resolve().parents[1] / "template" / "14-指数投资与组合配置.md"
+        example = template.read_text(encoding="utf-8").split("```markdown\n")[-1].split("```")[0]
+        for strategy in ("长期复利型指数", "逆向价值型指数"):
+            with self.subTest(strategy=strategy):
+                report = example.replace("长期复利型指数", strategy)
+                self.assertEqual([], audit_report(self.write_report(report), "V5.5.24").errors)
+                missing = report.replace("产品折溢价", "产品").replace("组合风险预算", "仓位")
+                errors = audit_report(self.write_report(missing), "V5.5.24").errors
+                self.assertIn("缺少产品折溢价", errors)
+                self.assertIn("缺少组合风险预算", errors)
+
+    def test_r8_ambiguous_strategy_cannot_bypass_stock_checks(self):
+        report = "# 示例\n**一句话结论**：观察\nV5.5.24-r8\n| 投资策略 | 防御价值型个股 |\n"
+        for extra in ("", "| 投资策略 | 长期复利型指数 |"):
+            errors = audit_report(self.write_report(report + extra), "V5.5.24").errors
+            self.assertIn("缺少低位偏好", errors)
+            self.assertIn("缺少普通股息", errors)
+            self.assertIn("缺少融资义务/市值", errors)
+            self.assertEqual(bool(extra), "投资策略缺失、重复或无效" in errors)
+
     def test_legacy_report_is_classified_without_current_contract_errors(self):
         path = self.write_report("# 示例\n\n模板版本：V5.5.23\n")
         audit = audit_report(path, "V5.5.24")
