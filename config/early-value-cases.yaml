@@ -1,0 +1,87 @@
+# V5.5.24-r11。金额人民币亿元，股数亿股，价格港元，汇率为人民币/港元。
+# 每条记录只存当时已知原数及压力输入。公司发文日期见各报告。后验价格与股息不作决策输入。
+cases:
+  - symbol: "02669"
+    latest_input: 2026-01-07T23:59:00
+    report_date: 2025-06-30
+    annual_profit: 15.10918
+    profit: [15.10918, 7.69147, 7.37524]
+    operating: [13.13056, -0.61142, -0.80010]
+    ttm_capex: 1.23318
+    other_cash_costs: [0.53355, 0.07798, 0.01487, 0.07080]
+    warning_at: 2026-01-27T17:25:00
+    warning_floor: 13.59
+    financing: 1.65215
+    broad_net_cash: 55.00835
+    timed: 28.66850
+    regular_reserves: [temporary, prior_special_fund]
+    reserves: {temporary: 11.51538, prior_special_fund: 0.92267, final: 2.85708, interim_and_special: 3.01829, acquisition: 0.39}
+    renewal_per_year: 0
+    dividend_hkd: 0.185
+    shares: 32.8396046
+    # 本例对照使用公告发布后的前收报价，不假设前一日收市前已知预告。
+    quotes:
+      - [2026-01-20T16:00:00, 4.84, 0.89775, 20.35]
+      - [2026-01-27T16:00:00, 4.86, 0.89592, 20.45]
+      - [2026-01-27T17:26:00, 4.86, 0.89592, 20.45]
+      - [2026-01-28T09:30:00, 4.35, 0.89427, 20.08]
+      - [2026-01-28T16:00:00, 4.28, 0.89427, 22.55]
+  - symbol: "06049"
+    latest_input: 2026-02-09T23:59:00
+    report_date: 2025-06-30
+    annual_profit: 14.73850
+    profit: [14.73850, 8.90612, 8.45958]
+    operating: [23.02756, -2.00299, 4.26713]
+    ttm_capex: 0.97431
+    other_cash_costs: [0.30222, 0.03247]
+    financing: 1.01524
+    broad_net_cash: 115.22527
+    timed: 19.76
+    regular_reserves: [finance_company, temporary]
+    reserves: {finance_company: 15.03598, temporary: 9.56956, dividend: 7.37040, phase_one: 30}
+    renewal_per_year: 2.80
+    dividend_hkd: 1.45332
+    company_dividend: 7.37040
+    shares: 5.533334
+    quotes:
+      - [2026-02-25T16:00:00, 32.44, 0.88611, 23.09]
+      - [2026-02-27T16:00:00, 32.04, 0.88484, 22.18]
+      - [2026-03-02T09:30:00, 31.56, 0.88518, 23.84]
+      - [2026-03-02T16:00:00, 32.12, 0.88518, 25.47]
+  - symbol: "02669"
+    latest_input: 2026-12-14T23:59:00
+    report_date: 2026-06-30
+    annual_profit: 13.66779
+    profit: [13.66779, 7.00583, 7.70187]
+    operating: [11.53458, -5.01565, -0.71436]
+    ttm_capex: 0.96009
+    other_cash_costs: [0.60054, 0.01359, 0.06194]
+    financing: 1.26551
+    broad_net_cash: 56.06771
+    timed: 26.40
+    regular_reserves: [temporary, prior_special_fund]
+    reserves: {temporary: 10.91530, prior_special_fund: 1.08222, final_and_interim: 5.65695}
+    renewal_per_year: 0
+    dividend_hkd: 0.20
+    shares: 32.8396046
+    quotes:
+      - [2026-12-18T16:00:00, 3.325, 0.85591, 17.75]
+  - symbol: "06049"
+    latest_input: 2026-12-15T23:59:00
+    report_date: 2026-06-30
+    annual_profit: 15.49450
+    profit: [15.49450, 9.33496, 8.90612]
+    operating: [18.27154, -4.81903, -2.00299]
+    ttm_capex: 0.633
+    other_cash_costs: [0.31106]
+    financing: 0.89383
+    broad_net_cash: 122.48022
+    timed: 22.05889
+    regular_reserves: [finance_company, temporary]
+    reserves: {finance_company: 20.23012, temporary: 9.84159, dividend: 7.75220, phase_one: 30, phase_two: 20}
+    renewal_per_year: 2.80
+    dividend_hkd: 1.60706
+    company_dividend: 7.75220
+    shares: 5.533334
+    quotes:
+      - [2026-12-18T16:00:00, 25.98, 0.85591, 17.75]

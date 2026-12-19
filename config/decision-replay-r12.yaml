@@ -1,0 +1,80 @@
+# 仅加当时公开的输入，不包含作者动作、成本、命中率和后验结果。
+# 按代码与财报截点关联原始资料。金额为人民币亿元，成交中位数为万港元。
+# opening 的前收只作敏感性对照。资料、页码和未证实假设见 analysis-reports/decision-replay-r12.md。
+profiles:
+  - symbol: "03813"
+    asof: 2026-01-02
+    mode: liquidation
+    median: 35.78
+    deposits: 26.94
+    receivables: 9.19
+    inventory: 48.65
+    deductions: [36.14, 1.09, 1.12]
+    release_confirmed: false
+  - symbol: "03320"
+    asof: 2026-01-02
+    mode: holding
+    median: 3336.66
+    equity: 570.598
+    parent_debt: 59.01
+    upstream_verified: false
+  - symbol: "02669"
+    asof: 2026-01-07
+    mode: operating
+  - symbol: "06049"
+    asof: 2026-02-09
+    mode: operating
+    # 两个压力分别计算。未把所有或有占用当成基准已付款。
+    peak_reserve: 25
+  - symbol: "00506"
+    asof: 2026-03-02
+    mode: operating
+    median: 1001.58
+    peak_reserve: 4.43
+  - symbol: "01405"
+    asof: 2026-05-06
+    mode: expansion
+    median: 2251.43
+    store_margin: 0.137
+    payback_months: 12
+    negative_years: 1
+    stores: 1462
+    store_min: 1000
+    free_cash: 10.01311
+    borrow_lease: [4.59522, 0.05562]
+    due: [0.00555, 1.83189, 1.86086]
+    lower_ocf: 8.18421
+    deposit_outflow: 0.28724
+    # 粗略维持情景，不能替代真实成熟店支出
+    maintenance_proxy: [2.61405, 0.58755, -0.32125]
+  - symbol: "00696"
+    asof: 2026-09-10
+    mode: operating
+    median: 2525.38  # 仅 10 月
+    # 从未扣融资的现金另做覆盖表，和已扣融资的 K、L 不相加
+    gross_cash: 88.29750
+    reserved: [19.79880, 7.001115, 0.35540, 8.278451, 17.331]
+    financing_due: [6.67647, 1.27306, 0.182371]
+    peak_reserve: 17.331
+    company_dividend: 8.0763598077
+  - symbol: "00168"
+    asof: 2026-10-16
+    mode: operating
+    median: 7993.92
+    parent_cash: 32.25915
+    project_pressure: [10.75864, 7.92227]
+  - symbol: "00506"
+    asof: 2026-10-23
+    mode: operating
+    median: 758.12
+    peak_reserve: 3.77
+
+# 10 月 26 日同一开盘横截面。各行只用此前独立披露的股本、利润和普通息。
+comparison:
+  at: 2026-10-26T09:30:00
+  fx: 0.85634
+  rows:
+    - {symbol: "00506", latest: 2026-10-23, price: 3.77, shares: 27.97223396, profit: [8.61968, 6.23082, 5.77845], dividend: 0.177}
+    - {symbol: "02669", latest: 2026-09-04, price: 3.25, shares: 32.8396046, profit: [13.66779, 7.00583, 7.70187], dividend: 0.20}
+    - {symbol: "06049", latest: 2026-09-16, price: 26.46, shares: 5.533334, profit: [15.49450, 9.33496, 8.90612], dividend: 1.60706}
+    - {symbol: "00696", latest: 2026-09-30, price: 8.985, shares: 29.26209589, profit: [23.4156169106, 15.4300957844, 14.4765087175], dividend: 0.31734}

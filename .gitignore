@@ -36,6 +36,7 @@ __pycache__/
 
 # Generated data files
 *.csv
+!config/holdings-outcomes-2026.csv
 *.xlsx
 
 # Required committed data files

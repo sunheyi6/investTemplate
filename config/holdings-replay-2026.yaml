@@ -1,0 +1,144 @@
+# r11 历史交叉复核。只含当时输入。来源、口径与证据见 analysis-reports/holdings-replay-2026.md。
+# 金额人民币亿元，股数亿股。quotes 为香港时间、港元、人民币/港元中间价、VHSI。
+# profit 和 operating 分别使用最近完整年度 + 当期累计 − 上年同期累计。
+# special 为执行专章或不满足现金为正前提的案例，只列原数，不让负数进入递减模型。
+special:
+  - symbol: "03813"
+    latest_input: 2026-01-02T17:59:00   # 1 月 5 日盘后回购只作次日事件核查，不改变法定股本
+    shares: 53.26179615
+    profit: [4.91497, 1.70997, 3.42992]  # 利润截至 25Q3，现金截至 25H1
+    operating: [11.84593, 3.99258, 8.73308]
+    ttm_capex: 3.00056
+    other_cash_costs: [0.07844, 7.63697, 0.02383]
+    financing: 14.60659
+    broad_net_cash: 12.33473
+    timed: 14.61963
+    dividend_hkd: 0.0215
+    quotes:
+      - [2026-01-05T16:00:00, 0.475, 0.90141, 20.46]
+      - [2026-01-06T09:30:00, 0.475, 0.90161, 20.38]
+  - symbol: "03320"
+    latest_input: 2026-01-02T16:36:00
+    shares: 62.82510461
+    profit: [33.50857, 20.77282, 26.04806]
+    operating: [175.35514, 15.31012, -10.19853]
+    ttm_capex: 39.28290
+    other_cash_costs: [6.72252, 20.02961, 36.20617]
+    financing: 830.11542
+    broad_net_cash: -570.57320
+    timed: 82.803
+    dividend_hkd: 0.1349
+    quotes:
+      - [2026-01-12T16:00:00, 4.60, 0.89959, 21.10]
+      - [2026-01-13T09:30:00, 4.62, 0.89914, 21.43]
+  - symbol: "01405"
+    latest_input: 2026-05-06T17:13:00
+    shares: 1.31564255
+    profit: [1.41932]   # 仅 FY25，一季度只有营运简报
+    operating: [8.92899]
+    revenue: 53.82047
+    finance_expense: 0.64920
+    ttm_capex: 5.06028
+    other_cash_costs: [3.70212, 0.74024, 0.06584, 0.28724]
+    financing: 20.07090
+    broad_net_cash: -10.05779
+    timed: 0
+    dividend_hkd: 0
+    quotes:
+      - [2026-05-13T16:00:00, 44.40, 0.87408, 21.88]
+      - [2026-05-14T09:30:00, 43.54, 0.87363, 21.80]
+
+cases:
+  - symbol: "00506"
+    latest_input: 2026-03-02T17:18:00
+    report_date: 2025-06-30
+    shares: 27.97223396
+    annual_profit: 8.60535
+    profit: [8.60535, 5.77845, 5.65232]
+    operating: [28.47149, 18.81448, 16.39722]
+    ttm_capex: 7.42164
+    other_cash_costs: [0.62140, 6.04597]
+    working_release: 8.74728
+    financing: 0.78337
+    broad_net_cash: 49.68538
+    timed: 0
+    regular_reserves: [related, equipment_deposits, relocation]
+    reserves: {related: 8, equipment_deposits: 6.15099, relocation: 1.2, pool: 4, final: 4.27975, minority_due: 5.61222}
+    renewal_per_year: 0
+    dividend_hkd: 0.166
+    company_dividend: 4.27975
+    quotes:
+      - [2026-03-06T16:00:00, 3.91, 0.88253, 26.73]
+      - [2026-03-09T09:30:00, 3.88, 0.88505, 31.98]
+  - symbol: "00168"
+    latest_input: 2026-10-16T18:03:00
+    report_date: 2026-06-30
+    shares: 13.64195121
+    annual_profit: 45.88101137
+    profit: [45.88101137, 39.19809697, 39.04325353]
+    operating: [45.92509302, 55.04555885, 47.99544157]
+    ttm_capex: 24.13118837
+    other_cash_costs: [0.47199559, 0.74023228, 0.00050320]
+    financing: 1.24970316
+    broad_net_cash: 108.75793346
+    timed: 85.14857407
+    regular_reserves: [deposits]
+    reserves: {deposits: 10.90517754, dividend: 32.05858534, minority_due: 0.01, spirits: 0.385}
+    renewal_per_year: 0
+    dividend_hkd: 2.70
+    connect_dividend_cny: 2.35
+    company_dividend: 32.0585853435
+    quotes:
+      - [2026-10-23T16:00:00, 39.60, 0.85696, 21.10]
+      - [2026-10-26T09:30:00, 39.60, 0.85634, 21.77]
+  - symbol: "00506"
+    latest_input: 2026-10-23T23:59:00
+    report_date: 2026-06-30
+    shares: 27.97223396
+    annual_profit: 8.61968
+    profit: [8.61968, 6.23082, 5.77845]
+    operating: [32.29308, 17.61432, 18.81448]
+    ttm_capex: 11.67240
+    other_cash_costs: [0.53554, 6.45203]
+    working_release: 7.17852
+    financing: 0.55186
+    broad_net_cash: 58.42888
+    timed: 0
+    regular_reserves: [related, equipment_deposits, relocation]
+    reserves: {related: 8, equipment_deposits: 5.31650, relocation: 1.4, final: 4.30772, minority_due: 0.52229}
+    renewal_per_year: 0
+    dividend_hkd: 0.177
+    company_dividend: 4.30772
+    quotes:
+      - [2026-10-29T16:00:00, 3.75, 0.85596, 19.28]
+      - [2026-10-30T09:30:00, 3.75, 0.85594, 19.55]
+  - symbol: "00696"
+    # 9/23 盘前披露，仅复核相邻两次周报间的开盘区间。10/26 是独立再平衡。
+    latest_input: 2026-09-10T16:30:00
+    report_date: 2026-06-30
+    shares: 29.26209589
+    annual_profit: 23.4156169106
+    profit: [23.4156169106, 15.4300957844, 14.4765087175]
+    operating: [29.2353757724, 24.3569911589, 13.147515456]
+    ttm_capex: 6.5507877878
+    other_cash_costs: [1.1167917075, 0.5270358987, 0.5775892752]
+    working_release: 7.3445495955
+    financing: 12.3914502786
+    broad_net_cash: 77.1525323583
+    timed: 1.2464824997
+    regular_reserves: [restricted, settlement, deposits]
+    reserves: {restricted: 19.7987974034, settlement: 7.0011150008, deposits: 0.3553999328, dividend_due: 8.2784505011}
+    renewal_per_year: 0
+    dividend_hkd: 0.31734
+    company_dividend: 8.07633846564
+    quotes:
+      - [2026-09-11T16:00:00, 8.67, 0.86384, 19.17]
+      - [2026-09-14T09:30:00, 8.61, 0.86325, 19.26]
+      - [2026-09-15T09:30:00, 8.74, 0.86270, 18.72]
+      - [2026-09-16T09:30:00, 8.625, 0.86210, 19.14]
+      - [2026-09-17T09:30:00, 8.67, 0.86154, 19.34]
+      - [2026-09-18T09:30:00, 8.65, 0.86062, 18.85]
+      - [2026-09-21T09:30:00, 8.77, 0.86025, 19.25]
+      - [2026-09-22T09:30:00, 8.63, 0.85974, 19.21]
+      - [2026-10-23T16:00:00, 9.05, 0.85696, 21.10]
+      - [2026-10-26T09:30:00, 8.985, 0.85634, 21.77]
