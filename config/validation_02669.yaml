@@ -2,7 +2,7 @@ schema_version: V5.5.24.2
 analysis_metadata:
   stock_code: 02669.HK
   stock_name: 中海物业
-  report_date: '2026-08-20'
+  report_date: '2026-12-19'
   analyst: Codex
   annual_report_year: 2025
   annual_report_date: '2026-04-29'
@@ -11,7 +11,7 @@ analysis_metadata:
   shareholder_relationship: 相互供养
   explicit_high_risk_request: false
   data_freshness_control:
-    current_date: '2026-08-20'
+    current_date: '2026-12-19'
     max_allowed_age_days: 365
   report_type: annual
   is_latest_full_year: true
@@ -21,15 +21,15 @@ analysis_metadata:
     pe_applicable: true
     fcf_applicable: true
     fcf_unavailable_reason: ''
-    price_as_of: '2026-08-20'
-    fx_as_of: '2026-08-20'
+    price_as_of: '2026-12-18'
+    fx_as_of: '2026-12-18'
     calculation_currency: RMB
-    share_price_to_calculation_currency_rate: 0.8569
-    fx_source: Yahoo Finance HKDCNY daily chart API
-    ttm_period: ''
-    ttm_method: NOT_AVAILABLE
-    ttm_unavailable_reason: 公司按半年披露，截至基准日缺少2026H1正式组成项。
-  data_confidence_level: S/B
+    share_price_to_calculation_currency_rate: 0.85591
+    fx_source: 中国外汇交易中心港元兑人民币中间价 https://www.chinamoney.com.cn/chinese/bkccpr/index.html
+    ttm_period: 2025-07-01/2026-06-30
+    ttm_method: ANNUAL_PLUS_INTERIM
+    ttm_unavailable_reason: ''
+  data_confidence_level: S/A/B
   validation_checks:
   - check: 使用最新完整年度年报
     checked: true
@@ -41,12 +41,13 @@ analysis_metadata:
     checked: true
   - check: 静态与TTM按披露频率处理
     checked: true
+  template_revision: 2026-12-19-r11
 core_financial_data:
   cash_and_bank_balances:
-    value: 6270700000
+    value: 6270725000
     unit: RMB
     source: 2025_annual_report_cash_and_bank_balance_notes
-    page_number: 合并财务报表相应报表及附注（PDF页码以阅读器为准）
+    page_number: p.205 注27
     report_period: '2025-12-31'
     confidence: S
     verification_checked: true
@@ -54,16 +55,16 @@ core_financial_data:
     value: 3435725000
     unit: RMB
     source: 2025_annual_report_cash_flow_and_cash_notes
-    page_number: 合并现金流量表及现金附注
+    page_number: p.205 注27
     report_period: '2025-12-31'
     confidence: S
     verification_checked: true
     notes: 现金及现金等价物与三个月以上定存分列；未把交易性金融资产计入。未识别的受限或关联方现金不推定为可自由分红。
   time_deposits_over_three_months:
-    value: 2834975000
+    value: 2835000000
     unit: RMB
     source: 2025_annual_report_cash_notes
-    page_number: 现金及银行结余附注
+    page_number: p.205 注27
     confidence: S
   related_financial_institution_deposits:
     value: 0
@@ -72,18 +73,22 @@ core_financial_data:
     source: 2025_annual_report_related_party_cash_notes
     page_number: 关联方及现金附注
     confidence: S
+    notes: 仅记录已识别且需从等价物扣除的关联存款。2026年协议上限不当作实际余额。
   other_low_liquidity_cash:
-    value: 0
+    value: 1260372000
     unit: RMB
-    source: 2025_annual_report_cash_notes
-    page_number: 现金附注
+    source: 2025_annual_report_notes_29_30
+    page_number: p.206 注29–30
     confidence: S
+    notes: 年度压力情景，临时款1,152,150千元及代管性质专项基金108,222千元全部从即时现金预留。未披露与各现金账户一一对应关系。
   restricted_cash:
     value: 0
     unit: RMB
     source: 2025_annual_report_restricted_cash_notes
-    page_number: 受限现金附注
+    page_number: p.205 注26–27
     confidence: S
+    separately_reported_value: 12827000
+    notes: value 只填上述两项现金内仍需扣减的受限额。另列的受限制存款不在现金及银行结余中，不再扣减。
   interest_bearing_debt:
     short_term:
       value: 50000000
@@ -116,29 +121,50 @@ core_financial_data:
     value: 14959871000
     unit: RMB
     source: 2025_annual_report_income_statement
-    page_number: 合并损益表
+    page_number: p.126
     report_period: '2025-12-31'
     confidence: S
   net_profit:
-    value: 1366779000
+    value: 1377509000
     unit: RMB
     source: 2025_annual_report_income_statement
-    page_number: 合并损益表
+    page_number: p.126 含非控股
     report_period: '2025-12-31'
     confidence: S
   net_profit_attributable:
     value: 1366779000
     unit: RMB
     source: 2025_annual_report_income_statement
-    page_number: 合并损益表
+    page_number: p.126
     report_period: '2025-12-31'
     confidence: S
-  ttm_components: []
+  ttm_components:
+  - period: 2025FY
+    role: latest_annual
+    value: 1366779000
+    operator: 1
+    unit: RMB
+    source: https://www.hkexnews.hk/listedco/listconews/sehk/2026/0429/2026042900389.pdf
+    page_number: p.126
+  - period: 2026H1
+    role: current_interim
+    value: 700583000
+    operator: 1
+    unit: RMB
+    source: https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0904/2026090400242_c.pdf
+    page_number: p.28
+  - period: 2025H1
+    role: prior_interim
+    value: 770187000
+    operator: -1
+    unit: RMB
+    source: https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0904/2026090400242_c.pdf
+    page_number: p.28 重列
   operating_cash_flow:
     value: 1153458000
     unit: RMB
     source: 2025_annual_report_cash_flow_statement
-    page_number: 合并现金流量表
+    page_number: p.132
     report_period: '2025-12-31'
     confidence: S
     verification_checked: true
@@ -146,15 +172,16 @@ core_financial_data:
     value: 120233000
     unit: RMB
     source: 2025_annual_report_cash_flow_statement_capex
-    page_number: 合并现金流量表
+    page_number: p.133
     report_period: '2025-12-31'
     confidence: S
+    notes: 现金购置设备57,486千元，加无形资产62,747千元。
   dividend_per_share_for_yield:
     value: 0.19
     currency: HKD
     period: 2025FY普通股息
     source: 2025_annual_report_dividend_note_and_distribution_announcement
-    page_number: 股息附注
+    page_number: p.187 注13
     confidence: S
     notes: 2025FY普通股息0.19HKD/股（中期0.09+末期0.10）；特别股息0.01HKD/股单列，不用于可持续税后股息率。
   special_dividend_per_share:
@@ -162,61 +189,65 @@ core_financial_data:
     currency: HKD
     period: 2025FY特别股息
     source: 2025_annual_report_dividend_note_and_distribution_announcement
-    page_number: 股息附注
+    page_number: p.187 注13
     confidence: S
   total_shares:
     value: 3283960460
     source: 2025_annual_report_share_capital_note
-    page_number: 股本附注
+    page_number: 2025年报股本附注及2026年11月证券月报p.2
     confidence: S
+    latest_source: https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1203/2026120301179_c.pdf
   share_price:
-    value: 3.4
+    value: 3.325
     currency: HKD
-    date: '2026-08-20'
-    source: Yahoo Finance daily chart API close
+    date: '2026-12-18'
+    source: https://www.hkex.com.hk/eng/stat/smstat/dayquot/d261218e.htm
   market_cap:
-    value: 9567687441.7916
+    value: 9345825536.0843
     unit: RMB
     calculation: shares * price * fx
   calculated_metrics:
     immediate_net_cash:
       value: 3289789000
-      market_cap_ratio: 0.3438436947292218
+      market_cap_ratio: 0.35200624998809377
       notes: 现金等价物扣受限资金及全部有息/租赁负债；可用于流动性压力测试，但受营运资金、监管和少数股东约束，不能视为可立即自由分红。
     conservative_immediate_net_cash:
-      value: 3289789000
-      market_cap_ratio: 0.3438436947292218
-      notes: 即时净现金再扣关联财务公司存款及其他低流动性现金。
+      value: 2029417000
+      market_cap_ratio: 0.21714689538815019
+      notes: 年度压力值，预留全年末代管性质款项。最新半年口径见 interim_review。
     net_cash:
-      value: 6124764000
-      market_cap_ratio: 0.6401509285563687
-      notes: 广义净现金含已核实的三个月以上定存，不等于随时可动用现金。
+      value: 6124789000
+      market_cap_ratio: 0.6553502391364087
+      notes: 年末现金及银行结余已不含受限项，含三个月以上定存，减借款与租赁。
     fcf:
       value: 1033225000
     fcf_yield:
-      value: 0.10799109045795953
+      value: 0.11055470659180518
     fcf_multiple_market:
-      value: 9.260023171905054
+      value: 9.045295590103123
     fcf_multiple_ex_cash:
-      value: 3.332210739956543
+      value: 3.1174589620695388
     multi_period_fcf:
-      method: TWO_YEAR_AVERAGE
+      method: THREE_YEAR_AVERAGE
       periods:
+      - period: 2023FY
+        value: 1361246000
       - period: 2024FY
         value: 1196945000
       - period: 2025FY
         value: 1033225000
-      average_value: 1115085000.0
-      market_cap_yield: 0.11654697195994464
+      average_value: 1197138666.6666667
+      market_cap_yield: 0.12809341047984535
+      notes: 2023年报pp.140–141。2024按2025年报pp.132–133重列。
     dividend_yield:
-      value: 0.05588235294117647
-      notes: 普通年度股息0.19HKD/股÷配置文件基准股价3.40HKD；税前口径，不含特别股息。报告正文按2026-08-21股价3.62HKD另算。
+      value: 0.05714285714285714
+      notes: 2025FY普通0.19港元除以现价，税前。另列最近两次普通合计0.20港元。
     static_pe:
-      value: 7.00017152867552
+      value: 6.837846891183066
     ttm_net_profit:
-      value: null
+      value: 1297175000
     ttm_pe:
-      value: null
+      value: 7.204753048805519
 capital_market_nutrient_test:
   full_test_required: false
   classification: 相互供养
@@ -226,13 +257,14 @@ capital_market_nutrient_test:
 historical_comparison:
   years:
   - year: 2023
+    fcf: 1361246000
   - year: 2024
     fcf: 1196945000
   - year: 2025
     fcf: 1033225000
 cross_validation:
   interest_rate_check:
-    interest_income: 0
+    interest_income: 103199000
   fcf_vs_profit_check:
     fcf: 1033225000
     net_profit: 1366779000
@@ -269,11 +301,129 @@ validation_checklist:
   item: 历史价格锚已排除
   checked: true
 confidence_downgrade_reasons:
-- 年报核心数据S级；股价和汇率为B级行情；维护性资本开支为B级区间估计。
+- 2026年中报未经审计。外汇与成交数据单列，维护性资本开支和临时款对应现金仅作情景。
 confirmation:
   i_confirm:
   - 核心年度数据来自正式年报
   - 计算过程已复核
   - 未把广义现金冒充随时可用现金
   analyst_signature: Codex
-  validation_date: '2026-09-06'
+  validation_date: '2026-12-19'
+interim_review:
+  as_of: '2026-06-30'
+  source: https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0904/2026090400242_c.pdf
+  unit: RMB
+  page_number: pp.28, 30–35, 49, 57
+  cash_and_bank_balances: 5733322000
+  restricted_deposits_outside_cash: 270253000
+  time_deposits_over_three_months: 2640000000
+  cash_equivalents: 3093322000
+  related_borrowing: 30438000
+  lease_liabilities: 96113000
+  temporary_receipts: 1091530000
+  net_cash: 5606771000
+  immediate_net_cash: 2966771000
+  net_cash_after_temporary_receipts_scenario: 1875241000
+  unresolved: 期中专项维修基金与代收款对应现金未单独披露，审慎净现金20%未确认。
+  operating_cash_flow: -501565000
+  cash_capex: 27013000
+  prior_h1_restated_operating_cash_flow: -71436000
+  prior_h1_restated_cash_capex: 51237000
+  ttm_operating_cash_flow: 723329000
+  ttm_capex: 96009000
+  ttm_fcf: 627320000
+  ttm_fcf_yield: 0.06712301632187653
+  last_two_ordinary_dividends_hkd: 0.2
+  illustrative_tax_rate: 0.2
+  after_tax_ordinary_yield: 0.04812030075187971
+research_decision:
+  as_of: '2026-12-19'
+  action: 常规仓暂缓，空仓可按左侧首仓合计不超过2%，已有仓位暂停追加
+  template_revision: 2026-12-19-r11
+  current_simulated_position_percent: 0
+  current_new_allocation_percent: 2
+  regular_new_allocation_percent: 0
+  replay_inputs: config/early-value-cases.yaml
+  next_review: '2027-03-31'
+  reason: 左侧扣现经营回报10.17%，三年下行即时资金仍为正。若额外占用超过0.93亿或现金转化恶化，暂停首仓。
+  not_executed: true
+related_project_checks:
+  group_source_added_sqm: [23900000, 27200000, 13500000, 5200000]
+  periods: ['2023', '2024', '2025', '2026H1']
+  group_managed_sqm_2025: 273500000
+  group_managed_sqm_2026h1: 281000000
+  source_difference_sqm: 2300000
+  parent_capture_ratio: null
+  haikou_tender: https://ggzy.haikou.gov.cn/gonggao/85412
+  haikou_award: https://ggzy.haikou.gov.cn/gonggao/85847
+net_cash_coverage:
+  balance_as_of: '2026-06-30'
+  market_as_of: '2026-12-18'
+  unit: RMB_100_million
+  market: 93.45825536084345
+  cash: {broad: 56.06771, broad_80pct: 44.854168, broad_70pct: 39.247397, prudent: 18.75241}
+  payout: 5.6215491946372
+  before_payout: 6.54006
+  flat_annual_retention: 0.9185108053628
+  ttm_profit: 12.97175
+  ttm_fcf_after_lease_interest_and_nci: 5.59713
+  ttm_interest_and_distributions: 0.94293
+  three_year_after_deductions_total: 34.04014
+  three_year_profit_total: 42.23578
+  note: 期后两笔普通分配计入第一年，不再扣期初。三年平均含重列，数值用于压力测试。
+valuation_history:
+  as_of: '2026-12-18'
+  method: 每个有效交易日收盘前已发布的最新归母数据。金额单位为原币千元。页码为PDF页。
+  hkex_url_prefix: https://www1.hkexnews.hk/listedco/listconews/sehk/
+  prices: https://push2his.eastmoney.com/api/qt/stock/kline/get?secid=116.02669&klt=101&fqt=1&beg=20151201&end=20261219&fields1=f1,f2,f3,f4,f5,f6&fields2=f51,f52,f53,f54,f55,f56,f57,f58,f59,f60,f61
+  alternate_adjustments: https://finance.sina.com.cn/stock/hkstock/02669/qfq.js
+  fx: https://www.safe.gov.cn/safe/2020/1218/17833.html
+  issued_shares:
+    '2016-12-19': 3286860460
+    '2024-05-29': 3283960460
+  observations:
+    5y:
+      days: 1229
+      adjusted_price_le: 76
+      raw_price_le: 61
+      pe_le: 80
+      pb_le: 49
+    10y:
+      days: 2461
+      adjusted_price_le: 769
+      raw_price_le: 616
+      pe_le: 80
+      pb_le: 49
+  columns:
+  - release_hkt
+  - ccy
+  - profit
+  - prior_h1
+  - ttm
+  - equity
+  - pdf_profit
+  - pdf_equity
+  - hkex_path
+  filings:
+    - ["2016-03-17 20:46:00", "HKD", 117050, null, 117050, 630361, 16, 18, "2016/0317/ltn20160317775.pdf"]
+    - ["2016-08-19 17:18:00", "HKD", 114038, 53006, 178082, 689048, 15, 17, "2016/0819/ltn20160819340.pdf"]
+    - ["2017-03-17 20:17:00", "HKD", 226296, null, 226296, 728129, 19, 21, "2017/0317/ltn20170317903.pdf"]
+    - ["2017-08-07 17:19:00", "HKD", 155035, 114038, 267293, 884756, 16, 18, "2017/0807/ltn20170807387.pdf"]
+    - ["2018-03-22 17:46:00", "HKD", 306760, null, 306760, 856175, 21, 24, "2018/0322/ltn20180322662.pdf"]
+    - ["2018-08-22 18:06:00", "HKD", 220823, 159285, 368298, 1037162, 16, 18, "2018/0822/ltn20180822540.pdf"]
+    - ["2019-03-19 18:51:00", "HKD", 402058, null, 402058, 1119753, 19, 22, "2019/0319/ltn20190319890.pdf"]
+    - ["2019-08-21 19:24:00", "HKD", 248473, 220823, 429708, 1300283, 16, 18, "2019/0821/ltn20190821427.pdf"]
+    - ["2020-03-20 18:19:00", "HKD", 537840, null, 537840, 1513873, 22, 25, "2020/0320/2020032000780.pdf"]
+    - ["2020-08-20 17:04:00", "HKD", 280029, 249989, 567880, 1674008, 16, 18, "2020/0820/2020082000489.pdf"]
+    - ["2021-03-25 17:29:00", "HKD", 700008, null, 700008, 2148831, 19, 22, "2021/0325/2021032500741.pdf"]
+    - ["2021-08-17 12:14:00", "HKD", 393054, 280029, 813033, 2439836, 17, 20, "2021/0817/2021081700257.pdf"]
+    - ["2022-03-24 12:14:00", "HKD", 983872, null, 983872, 3000038, 24, 27, "2022/0324/2022032400375.pdf"]
+    - ["2022-08-31 12:17:00", "HKD", 521656, 393054, 1112474, 3178738, 22, 25, "2022/0831/2022083100341.pdf"]
+    - ["2023-03-23 12:20:00", "HKD", 1273146, null, 1273146, 3611350, 28, 31, "2023/0323/2023032300179.pdf"]
+    - ["2023-08-21 12:10:00", "HKD", 725983, 521656, 1477473, 3936944, 26, 29, "2023/0821/2023082100243.pdf"]
+    - ["2024-03-26 12:11:00", "RMB", 1342503, null, 1342503, 4121365, 31, 34, "2024/0326/2024032600223.pdf"]
+    - ["2024-08-27 12:02:00", "RMB", 737524, 635961, 1444066, 4596217, 23, 26, "2024/0827/2024082700173.pdf"]
+    - ["2025-03-27 12:05:00", "RMB", 1510918, null, 1510918, 5110482, 32, 35, "2025/0327/2025032700271.pdf"]
+    - ["2025-08-25 16:38:00", "RMB", 769147, 737524, 1542541, 5589117, 25, 28, "2025/0825/2025082500494.pdf"]
+    - ["2026-03-26 16:32:00", "RMB", 1366779, null, 1366779, 5854473, 30, 33, "2026/0326/2026032600518.pdf"]
+    - ["2026-08-20 17:11:00", "RMB", 700583, 770187, 1297175, 6235719, 25, 28, "2026/0820/2026082000569.pdf"]

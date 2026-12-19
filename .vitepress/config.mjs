@@ -2,14 +2,14 @@ import { defineConfig } from 'vitepress'
 
 export default defineConfig({
   title: '投资分析模板',
-  description: '指数与个股投资分析框架 V5.5.24-r8',
+  description: '指数与个股投资分析框架 V5.5.24-r13',
   lang: 'zh-CN',
   
   // 忽略的死链（有些文件可能临时不存在）
   ignoreDeadLinks: true,
   
   // 排除不需要构建的目录
-  srcExclude: ['tmp/**'],
+  srcExclude: ['tmp/**', 'local-research/**', 'archive/templates/V5.5.24-r11-policy-snapshot/**', 'archive/templates/V5.5.24-r12-policy-snapshot/**'],
   
   themeConfig: {
     // 导航栏
@@ -71,7 +71,8 @@ export default defineConfig({
             { text: '11-ST重组策略', link: '/template/11-ST重组策略' },
             { text: '12-扩张期消费品牌分析框架', link: '/template/12-扩张期消费品牌分析框架' },
             { text: '13-消费分层与AI时代防御框架', link: '/template/13-消费分层与AI时代防御框架' },
-            { text: '14-指数投资与组合配置', link: '/template/14-指数投资与组合配置' }
+            { text: '14-指数投资与组合配置', link: '/template/14-指数投资与组合配置' },
+            { text: '15-买入与换仓复核', link: '/template/15-买入与换仓复核' }
           ]
         },
         {
@@ -79,13 +80,15 @@ export default defineConfig({
           collapsed: true,
           items: [
             { text: '报告目录', link: '/analysis-reports/' },
+            { text: '八家公司买入与换仓复核', link: '/analysis-reports/decision-replay-r12' },
+            { text: '六只非物业持仓复核', link: '/analysis-reports/holdings-replay-2026' },
             { text: '🔥 监控概览（每日更新）', link: '/analysis-reports/监控概览' },
             {
               text: '🏢 物业服务（港股）',
               collapsed: true,
               items: [
-                { text: '保利物业_06049（最新中报与估值复核）', link: '/analysis-reports/保利物业_06049_投资分析报告' },
-                { text: '中海物业_02669（股息纠错）', link: '/analysis-reports/中海物业_02669_投资分析报告' },
+                { text: '保利物业_06049（换仓与现金压力）', link: '/analysis-reports/保利物业_06049_投资分析报告' },
+                { text: '中海物业_02669（盈警后首仓复核）', link: '/analysis-reports/中海物业_02669_投资分析报告' },
                 { text: '金融街物业_01502', link: '/analysis-reports/金融街物业_01502_投资分析报告' },
                 { text: '滨江服务_03316', link: '/analysis-reports/滨江服务_03316_投资分析报告' },
                 { text: '绿城服务_02869', link: '/analysis-reports/绿城服务_02869_投资分析报告' }
@@ -105,7 +108,7 @@ export default defineConfig({
               text: '🍽️ 消费食品（港股）',
               collapsed: true,
               items: [
-                { text: '中国食品_00506（分红与估值修复）', link: '/analysis-reports/中国食品_00506_投资分析报告' },
+                { text: '中国食品_00506（持有与现金回报）', link: '/analysis-reports/中国食品_00506_投资分析报告' },
                 { text: '蒙牛乳业_02319', link: '/analysis-reports/蒙牛乳业_02319_投资分析报告' },
                 { text: '海底捞_06862', link: '/analysis-reports/海底捞_06862_投资分析报告' },
                 { text: '达势股份_01405', link: '/analysis-reports/达势股份_01405_投资分析报告' }
@@ -205,7 +208,7 @@ export default defineConfig({
     // 页脚
     footer: {
       message: '基于 Apache License 2.0 开源协议',
-      copyright: 'Copyright © 2026 投资分析模板 V5.5.24-r8'
+      copyright: 'Copyright © 2026 投资分析模板 V5.5.24-r13'
     },
     
     // 大纲显示级别

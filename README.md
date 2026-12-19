@@ -2,7 +2,17 @@
 
 > **四流派投资体系 + 龟龟投资理论 + 风险记忆 + 数据质量硬约束 + 财报数据使用规范 + 实战笔记整合 + AI辅助深度分析**
 >
-> 当前版本：**V5.5.24-r8 三类投资策略与历史低位筛选版**（2026-12-13）
+> 当前版本：**V5.5.24-r13 商业模式与持仓口径版**（2026-12-19）
+>
+> [商业模式验证](template/15-买入与换仓复核.md#moat)从区域经营权与单位利润判断护城河，分列参照对象和本组合的仓位上限。[中国食品实例](analysis-reports/中国食品_00506_投资分析报告.md#moat-review)
+>
+> [买入与换仓复核](template/15-买入与换仓复核.md)核实偿债时点、换仓替代、股东现金、试买假设、分位与跨户净交易。[八家公司回放](analysis-reports/decision-replay-r12.md)可用 `python scripts/replay_decisions.py` 重算。
+>
+> [左侧买入](template/06-估值与安全边际.md#early-value)先计算坏消息已经损害多少盈利，再核实等待期间的现金缺口。[两次买入回放](analysis-reports/index.md#early-replay)使用当日以前的原报、公告与报价。运行 `python scripts/replay_early_value.py` 复算财务条件。
+>
+> 低估个股分别回答[收息与价值发现能否买入](template/07-决策流程与持仓管理.md#income-and-value)。重建[关联项目的承接和资金代价](template/02-央国企筛选与流派识别.md#resource-pipeline)，比较[利润全留与实际派息后的净现金积累](template/06-估值与安全边际.md#cash-coverage-years)。
+>
+> 红利指数核对[底层股息与基金实派](template/14-指数投资与组合配置.md#dividend-lookthrough)。个股核对[分配能力与意愿](template/06-估值与安全边际.md#payout-scenarios)、[经营权续费](template/06-估值与安全边际.md#renewal-cost)和[缩量退出能力](template/07-决策流程与持仓管理.md#exit-liquidity)。换仓时同时比较维持原仓、等额换股与持现。
 >
 > 当前版本唯一入口：`config/template-version.yaml`；新报告必须先阅读 `template/00-报告输出契约.md`。
 >
@@ -76,7 +86,8 @@ investTemplate/
 │   ├── 11-ST*.md
 │   ├── 12-扩张期消费品牌分析框架.md
 │   ├── 13-消费分层与AI时代防御框架.md
-│   └── 14-指数投资与组合配置.md
+│   ├── 14-指数投资与组合配置.md
+│   └── 15-买入与换仓复核.md
 │
 ├── AGENTS.md                      # 🤖 AI助手工作指南（AI必读）
 ├── docs/                          # 📁 项目文档
@@ -105,7 +116,7 @@ investTemplate/
 | **🛡️ 纯硬收息** | 高股息（>6%）、稳定现金流 | 电信/公用事业/REITs | 派息可持续性 |
 | **🔍 价值发现** | 低估（PE<10）、轻资产、FCF充裕 | 消费/制造/服务 | 真实盈利能力 |
 | **🚬 烟蒂股** | 净现金>市值、靠近历史低点 | 港股小盘/国企 | 清算价值、管理人诚信 |
-| **🔗 关联方资源** | 国企背景、母公司支持 | 物业/基建/公用事业 | 利益输送风险 |
+| **🔗 关联方资源** | 持续获客、可核验的资产注入 | 物业/基建/公用事业 | 承接与回款、资金占用 |
 
 ---
 

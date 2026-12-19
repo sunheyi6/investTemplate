@@ -4,7 +4,7 @@ schema_version: "V5.5.24.2"
 analysis_metadata:
   stock_code: "06049.HK"
   stock_name: "保利物业"
-  report_date: "2026-10-30"
+  report_date: "2026-12-19"
   analyst: "Codex"
   annual_report_year: 2025
   annual_report_date: "2026-04-30"
@@ -14,8 +14,8 @@ analysis_metadata:
   explicit_high_risk_request: false
 
   data_freshness_control:
-    current_date: "2026-10-30"
-    data_age_days: 122
+    current_date: "2026-12-19"
+    data_age_days: 233
     max_allowed_age_days: 365
 
   report_type: "annual"
@@ -25,11 +25,11 @@ analysis_metadata:
   valuation_policy:
     primary_method: "PE"
     pe_applicable: true
-    price_as_of: "2026-10-29"
-    fx_as_of: "2026-10-29"
+    price_as_of: "2026-12-18"
+    fx_as_of: "2026-12-18"
     calculation_currency: "RMB"
-    share_price_to_calculation_currency_rate: 0.84901
-    fx_source: "https://api.frankfurter.app/latest?from=HKD&to=CNY (2026-10-29 ECB reference rate)"
+    share_price_to_calculation_currency_rate: 0.85591
+    fx_source: "https://www.safe.gov.cn/AppStructured/hlw/RMBQuery.do?startDate=2026-01-01&endDate=2026-12-18&queryYN=true"
     ttm_period: "2025-07-01/2026-06-30"
     ttm_method: "ANNUAL_PLUS_INTERIM"
     ttm_unavailable_reason: ""
@@ -52,15 +52,15 @@ analysis_metadata:
 
 core_financial_data:
   cash_and_bank_balances:
-    value: 12885900000
+    value: 12885816000
     unit: "RMB"
     display_unit: "亿元人民币"
-    source: "2025_annual_report_financial_summary_and_notes_20_21"
-    page_number: 5
+    source: "2025_annual_report_notes_20_21"
+    page_number: 139
     report_period: "2025-12-31"
     confidence: "S"
     verification_checked: true
-    notes: "年报披露口径为现金及银行结余128.859亿元，含现金及现金等价物107.099亿元及定期存款本金约21.760亿元；账面应计利息未计入该口径。"
+    notes: "附注现金等价物107.09927亿元加定存本金21.75889亿元。与年报摘要128.859亿元有小额差异，未计应计利息。"
 
   cash_and_cash_equivalents:
     value: 10709927000
@@ -88,12 +88,12 @@ core_financial_data:
     confidence: "S"
 
   other_low_liquidity_cash:
-    value: 0
+    value: 975208000
     unit: "RMB"
-    source: "2025_annual_report_notes_20_21"
-    page_number: 139
+    source: "2025_annual_report_note_23_temporary_receipts_from_property_owners"
+    page_number: 140
     confidence: "S"
-    notes: "除超过三个月定期存款及保利财务存款外，未识别需进一步扣减的低流动性现金。"
+    notes: "按年报附注23暂收业主款全额预留，未用垫付款抵消。实际分户金额未知。"
 
   restricted_cash:
     value: 0
@@ -187,13 +187,14 @@ core_financial_data:
       unit: RMB
       source: https://www1.hkexnews.hk/listedco/listconews/sehk/2025/0925/2025092500520.pdf
       page_number: 24
-      confidence: S
+      confidence: A
 
   non_recurring_items:
     asset_impairment: 50389000
     government_subsidy: 15406000
     gain_on_disposal: -1092000
     total: 0
+    notes: "以上科目供复核，未将减值机械加回或以补贴外推。total 表示对归母利润的净调整。"
 
   operating_cash_flow:
     value: 1827154000
@@ -222,25 +223,25 @@ core_financial_data:
     value: 1.60706
     currency: "HKD"
     period: "2025FY"
-    source: "2026-05-29_dividend_announcement"
+    source: "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0529/2026052901552_c.pdf"
     page_number: 1
     confidence: "S"
 
   total_shares:
     value: 553333400
-    source: "2026-08 securities monthly return https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0902/2026090201083_c.pdf"
-    page_number: 1
+    source: "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1202/2026120200934.pdf"
+    page_number: 2
     confidence: "S"
 
   share_price:
-    value: 26.14
+    value: 25.98
     currency: "HKD"
-    date: "2026-10-29"
-    source: "https://quote.eastmoney.com/hk/06049.html (2026-10-29 close; Tencent quote prev-close cross-check 26.14)"
+    date: "2026-12-18"
+    source: "https://www.hkex.com.hk/eng/stat/smstat/dayquot/d261218e.htm"
 
   market_cap:
     calculation: "total_shares * share_price * share_price_to_calculation_currency_rate"
-    value: 12280195320.87476
+    value: 12304221278.43612
     unit: "RMB"
     display_unit: "亿元人民币"
 
@@ -248,25 +249,25 @@ core_financial_data:
     immediate_net_cash:
       formula: "cash_and_cash_equivalents - lease_liabilities"
       value: 10608278000
-      display_value: "106.08亿元人民币"
-      market_cap_ratio: 0.8638525465443767
-      notes: "现金及现金等价物107.09927亿元减租赁负债1.01649亿元；排除原始期限24-36个月的定期存款，更接近随时可动用口径。按2026-10-29人民币市值122.80195亿元为81.78%。"
+      display_value: "106.08278亿元人民币"
+      market_cap_ratio: 0.8621657365
+      notes: "现金等价物减租赁负债。受营运和履约所需约束，不能全部自由分红。"
       confidence: "A"
 
     conservative_immediate_net_cash:
-      formula: "cash_and_cash_equivalents - poly_finance_deposits - lease_liabilities"
-      value: 8638983000
-      display_value: "86.39亿元人民币"
-      market_cap_ratio: 0.703489054878047
-      notes: "在即时净现金基础上进一步剔除保利财务存款19.69295亿元的审慎口径；2026H1实际余额20.23012亿元，扣除后审慎净现金80.19121亿元、占市值65.30%。"
+      formula: "cash_and_cash_equivalents - poly_finance_deposits - lease_liabilities - temporary_receipts_from_property_owners"
+      value: 7663775000
+      display_value: "76.63775亿元人民币"
+      market_cap_ratio: 0.6228573777
+      notes: "即时口径另扣保利财务存款19.69295亿元及业主暂收9.75208亿元。"
       confidence: "A"
 
     net_cash:
       formula: "cash_and_bank_balances - restricted_cash - interest_bearing_debt.total"
-      value: 12784251000
-      display_value: "127.84亿元人民币"
-      market_cap_ratio: 1.0410462265423752
-      notes: "广义净现金口径，包含原始期限24-36个月的定期存款本金约21.76亿元，不等于全部随时可动用。按2026-10-29市值104.10%。"
+      value: 12784167000
+      display_value: "127.84167亿元人民币"
+      market_cap_ratio: 1.0390065906
+      notes: "含24至36个月定期存款本金，非即时可用。"
       confidence: "A"
 
     fcf:
@@ -284,18 +285,18 @@ core_financial_data:
 
     market_cap_ex_cash:
       formula: "market_cap - net_cash"
-      value: -504055679.1252403
-      display_value: "-5.04056亿元人民币"
+      value: -479945721.5638796
+      display_value: "-4.79946亿元人民币"
 
     fcf_yield:
       formula: "fcf / market_cap"
-      value: 0.14482342939422516
-      display_value: "14.48%"
+      value: 0.144540638514
+      display_value: "14.45%"
 
     fcf_multiple_market:
       formula: "market_cap / fcf"
-      value: 6.904960089557685
-      display_value: "6.90倍"
+      value: 6.918469506447
+      display_value: "6.92倍"
 
     multi_period_fcf:
       method: "THREE_YEAR_AVERAGE"
@@ -313,30 +314,30 @@ core_financial_data:
           source: 2025_annual_report_cash_flow_statement_page_84
           page_number: 84
       average_value: 1838019666.6666667
-      market_cap_yield: 0.14967348797313254
+      market_cap_yield: 0.149381226579
       unavailable_reason: ""
       confidence: "A"
 
     dividend_yield:
       formula: "dividend_per_share_for_yield / share_price"
-      value: 0.061478959449120116
-      display_value: "6.15%"
+      value: 0.061857582756
+      display_value: "6.19%"
       notes: "股息是FCF的分配组成，不与FCF收益率相加。"
 
     fcf_multiple_ex_cash:
       formula: "market_cap_ex_cash / fcf"
-      value: -0.28342255610204353
-      display_value: "-0.28倍"
+      value: -0.269865907338
+      display_value: "-0.27倍"
 
     pe_ratio:
       formula: "market_cap / net_profit_attributable"
-      value: 7.925518939542909
-      display_value: "7.93倍"
+      value: 7.941025059496
+      display_value: "7.94倍"
 
     static_pe:
       formula: "market_cap / net_profit_attributable"
-      value: 7.925518939542909
-      display_value: "7.93倍"
+      value: 7.941025059496
+      display_value: "7.94倍"
 
     ttm_net_profit:
       formula: "sum(ttm_components.operator * ttm_components.value)"
@@ -345,13 +346,13 @@ core_financial_data:
 
     ttm_pe:
       formula: "market_cap / ttm_net_profit"
-      value: 7.712072543118944
-      display_value: "7.71倍"
+      value: 7.727161059449
+      display_value: "7.73倍"
 
     pb_ratio:
       formula: "market_cap / equity_attributable_to_owners"
-      value: 1.1636273060395144
-      display_value: "1.16倍"
+      value: 1.165903919688
+      display_value: "1.17倍"
 
     debt_to_asset_ratio:
       formula: "total_liabilities / total_assets"
@@ -360,33 +361,41 @@ core_financial_data:
 
     cash_to_market_cap_ratio:
       formula: "net_cash / market_cap"
-      value: 1.0410462265423752
-      display_value: "104.10%"
+      value: 1.03900659056
+      display_value: "103.90%"
 
   latest_interim_supplement:
     period: '2026-06-30'
-    source: https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0825/2026082500219.pdf
+    source: https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0916/2026091600310.pdf
     confidence: A
     unit: RMB
     revenue: 8829177000
     net_profit_attributable: 933496000
     cash_and_cash_equivalents: 10131516000
     time_deposits_carrying_amount: 2296470000
-    time_deposits_principal_rounded: 2205900000
+    time_deposits_principal: 2205889000
     lease_liabilities: 89383000
     current_liabilities: 7850795000
     noncurrent_liabilities: 49679000
     total_liabilities: 7900474000
     contract_liabilities: 2077299000
     cash_less_all_liabilities: 2231042000
-    cash_less_all_liabilities_to_market_cap_percent: 18.16780549
+    cash_less_all_liabilities_to_market_cap_percent: 18.13232995
     cash_less_liabilities_excluding_contract_liabilities: 4308341000
     primary_cash_metric: cash_and_cash_equivalents_minus_interest_bearing_debt_including_leases
     primary_net_cash: 10042133000
-    primary_net_cash_to_market_cap_percent: 81.77502668
-    primary_cash_metric_notes: 主展示81.78%；排除单列定期存款，未扣应付及合同负债等经营负债，不等于银行活期或自由分配现金；现金时点2026-06-30，市值时点2026-10-29。
+    primary_net_cash_to_market_cap_percent: 81.61534788
+    primary_cash_metric_notes: 即时净现金81.62%，未扣应付及合同负债等经营负债，现金时点2026-06-30，市值时点2026-12-18。
     freely_available_bank_cash_after_liabilities: null
-    all_liabilities_cash_notes: 现金等价物减全部负债；合同负债主要靠服务履约，但全额加回未预留服务成本；关联存款和资金限制未核实，不视为自由现金，应付股息不重复扣减。
+    all_liabilities_cash_notes: 现金等价物减全部负债；合同负债主要靠服务履约，但全额加回未预留服务成本；关联存款及资金用途仍有约束，不视为自由现金，应付股息不重复扣减。
+    temporary_receipts_from_property_owners: 984159000
+    prudent_immediate_net_cash: 7034962000
+    prudent_cash_to_market_cap_percent: 57.17519086
+    broad_principal_net_cash: 12248022000
+    equity_attributable_to_owners: 10717140000
+    ttm_fcf: 1482250000
+    ttm_operating_cash_flow: 1545550000
+    ttm_capex: 63300000
     trade_and_bills_receivables_net: 4433191000
     receivables_over_one_year_net: 518869000
     related_trade_receivables_gross: 738032000
@@ -402,19 +411,19 @@ core_financial_data:
 historical_comparison:
   years:
     - year: 2023
-      revenue: 15061900000
-      net_profit: 1380100000
-      cash: 11011500000
+      revenue: 15061858000
+      net_profit: 1380140000
+      cash: 11011462000
       debt: 111703000
     - year: 2024
       revenue: 16342312000
       net_profit: 1473850000
-      cash: 11866700000
+      cash: 11866671000
       debt: 105646000
     - year: 2025
       revenue: 17126068000
       net_profit: 1549450000
-      cash: 12885900000
+      cash: 12885816000
       debt: 101649000
 
   variance_analysis:
@@ -438,7 +447,7 @@ capital_market_nutrient_test:
   full_test_required: false
   test_period: "2023-01-01/2025-12-31"
   classification: "公司养股东"
-  classification_basis: "2023-2025年度已付/已批准普通股股息合计约20.64亿元人民币；2025年末总股本仍为5.533334亿股，国内股转H股不增加总股本；2025年报告口径FCF为17.78亿元并覆盖2025年度已批准股息7.75亿元。公司并非持续融资型，但关联方存款与母公司项目依赖需持续约束。"
+  classification_basis: "2023-2025日历年度实付普通股股息合计约15.68亿元人民币；2025年末总股本仍为5.533334亿股，国内股转H股不增加总股本；2025年报告口径FCF为17.78亿元并覆盖2025年度已批准股息7.75亿元。公司并非持续融资型，但关联方存款与母公司项目依赖需持续约束。"
   summary_source: "保利物业2025年报第83-84、128、139、144页及2024年报第5页"
 
   cumulative_equity_financing:
@@ -448,9 +457,9 @@ capital_market_nutrient_test:
     confidence: "A"
 
   cumulative_dividends_and_net_buybacks:
-    value: 2064487000
+    value: 1567594000
     unit: "RMB"
-    source: "2025年报第83-84及128页、2026-05-29股息公告；口径为2023-2025年度已付/已批准股息，数值单位元"
+    source: "2025年报第84页与2024年报第86页，2023至2025年实际支付给公司股东的股息，单位元。激励计划交易不计净回购"
     confidence: "S"
 
   diluted_share_count_cagr:
@@ -459,15 +468,15 @@ capital_market_nutrient_test:
     confidence: "S"
 
   cumulative_operating_cash_flow:
-    value: 0
+    value: 6545853000
     unit: "RMB"
-    source: "简版测试不适用完整五年汇总"
+    source: "2023至2025年，2024年报第86页和2025年报第84页"
     confidence: "A"
 
   cumulative_capex:
-    value: 0
+    value: 1031794000
     unit: "RMB"
-    source: "简版测试不适用完整五年汇总"
+    source: "2023至2025年，2024年报第86页和2025年报第84页"
     confidence: "A"
 
   incremental_roic:
@@ -493,7 +502,7 @@ capital_market_nutrient_test:
 cross_validation:
   interest_rate_check:
     interest_income: 73610000
-    calculated_rate: 0.0057124454
+    calculated_rate: 0.0057124826
     expected_range: "1%-5%"
     status: "WARNING"
     notes: "银行及其他利息收入/期末现金口径约0.57%；期末现金不是平均余额，且定期存款利率处于低位，仅作方向性复核。"
@@ -568,15 +577,66 @@ confirmation:
     - "与上期数据对比合理，异常变动已解释"
     - "了解数据错误将导致分析报告作废"
   analyst_signature: "Codex"
-  validation_date: "2026-10-30"
+  validation_date: "2026-12-19"
 research_decision:
-  as_of: '2026-10-30'
-  template_revision: 2026-10-10-r7
-  action: 可分批买入；已有仓位可持有，暂不直接配足10%
+  as_of: '2026-12-19'
+  template_revision: 2026-12-19-r11
+  action: 价值发现合格候选，空仓首笔不超过2%，已有仓位持有暂停追加
   current_simulated_position_percent: 0
   position_ceiling_percent: 10
-  current_new_allocation_percent: null
+  current_new_allocation_percent: 2
+  replay_inputs: config/early-value-cases.yaml
   current_ordinary_position_ceiling_percent: 8
-  next_review: '2027-01-10'
-  reason: TTM PE 7.71倍、TTM FCF/市值12.07%支持分批买入；税后普通股息率4.92%未达5%分配门槛、长账龄应收同比+91.1%、关联存款已达年度上限99.7%，限制仓位与加仓，不单独推出零仓位；主展示账面净现金81.78%，未扣经营负债；扣全部负债18.17%仅作对照，两者均非已核实自由现金。
+  next_review: '2026-12-30'
+  reason: 税后4.95%未通过纯硬收息。TTM PE 7.73倍、TTM FCF收益率12.05%、审慎现金57.18%，五年及完整上市期的低位偏好通过。按年均另备租金2.80亿，扣现经营回报13.25%。车位保证金和长账龄应收限制首仓，复核实际占用和年末回收后再议追加。
   not_executed: true
+
+net_cash_coverage:
+  unit: RMB_100_million
+  balance_as_of: '2026-06-30'
+  market_as_of: '2026-12-18'
+  market: 123.0422127843612
+  cash: {broad: 122.48022, broad_80pct: 97.984176, broad_70pct: 85.736154, immediate: 100.42133, prudent: 70.34962, parking_stress: 40.34962}
+  ttm_fcf: 14.82250
+  ttm_lease_principal: 0.31106
+  ttm_nci_cash_dividends: 0
+  before_payout: 14.51144
+  payout: 7.75220
+  payout_note: 2026 年 7 月实付列入第一年，后续假设每年支付等额股息。
+  flat_annual_retention: 6.75924
+  same_calendar_years_paid_dividends: [2.78327, 5.52227, 7.37040]
+  annual_lease_principal: [0.30078, 0.33362, 0.29412]
+  annual_nci_cash_dividends: [0.18103, 0.02860, 0.00387]
+  exact_attributable_coverage: null
+  sources:
+    - https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0430/2026043001632.pdf#page=85
+    - https://www1.hkexnews.hk/listedco/listconews/sehk/2025/0428/2025042802400.pdf#page=87
+    - https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0916/2026091600310.pdf#page=29
+
+related_project_checks:
+  source: https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0916/2026091600310.pdf#page=7
+  period: 2026H1
+  parent_contracted_sqm: 365894000
+  parent_managed_sqm: 296067000
+  parent_management_revenue_rmb: 3790211000
+  group_management_revenue_rmb: 7080193000
+  parent_residential_fee_rmb_sqm_month: 2.61
+  third_party_residential_fee_rmb_sqm_month: 2.03
+  parent_capture_ratio: null
+  fee_source: https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0825/2026082500220_c.pdf#page=20
+  parking_phase_i_peak_2026_9m_rmb: 3000000000
+  parking_phase_i_source: https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1215/2026121500274.pdf#page=29
+  parking_phase_ii_limit_rmb: 2000000000
+  parking_phase_ii_source: https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0127/2026012701691.pdf#page=7
+  parking_concurrent_balance_rmb: null
+
+historical_entry:
+  as_of: '2026-12-18'
+  prices: https://push2his.eastmoney.com/api/qt/stock/kline/get?secid=116.06049&klt=101&fqt=1&beg=20151201&end=20261219&fields1=f1,f2,f3,f4,f5,f6&fields2=f51,f52,f53,f54,f55,f56,f57,f58,f59,f60,f61
+  issued_shares:
+    '2019-12-19': 533333400
+    '2020-01-17': 553333400
+  observations:
+    5y: {start: '2021-12-20', days: 1229, adjusted_price_le: 209, raw_price_le: 53, pe_le: 15, pb_le: 15, fx_carry_days: 52}
+    since_listing: {start: '2019-12-19', days: 1722, adjusted_price_le: 209, raw_price_le: 53, pe_le: 15, pb_le: 15, fx_carry_days: 76}
+  liquidity_30_trading_days_hkd: {mean: 18143904.37, median: 15679803.50, min: 8649230, zero_days: 0}

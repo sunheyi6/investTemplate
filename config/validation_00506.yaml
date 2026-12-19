@@ -2,7 +2,7 @@ schema_version: V5.5.24.2
 analysis_metadata:
   stock_code: 00506.HK
   stock_name: 中国食品
-  report_date: '2026-09-05'
+  report_date: '2026-12-19'
   analyst: Codex
   annual_report_year: 2025
   annual_report_date: '2026-04-28'
@@ -11,7 +11,7 @@ analysis_metadata:
   shareholder_relationship: 相互供养
   explicit_high_risk_request: false
   data_freshness_control:
-    current_date: '2026-09-05'
+    current_date: '2026-12-19'
     max_allowed_age_days: 365
   report_type: annual
   is_latest_full_year: true
@@ -21,11 +21,11 @@ analysis_metadata:
     pe_applicable: true
     fcf_applicable: true
     fcf_unavailable_reason: ''
-    price_as_of: '2026-09-04'
-    fx_as_of: '2026-09-04'
+    price_as_of: '2026-12-18'
+    fx_as_of: '2026-12-18'
     calculation_currency: RMB
-    share_price_to_calculation_currency_rate: 0.8559
-    fx_source: https://www.investing.com/currencies/hkd-cny-historical-data
+    share_price_to_calculation_currency_rate: 0.85591
+    fx_source: https://www.safe.gov.cn/AppStructured/hlw/RMBQuery.do?startDate=2026-01-01&endDate=2026-12-18&queryYN=true
     ttm_period: 2025-07-01/2026-06-30
     ttm_method: ANNUAL_PLUS_INTERIM
     ttm_unavailable_reason: ''
@@ -185,8 +185,8 @@ core_financial_data:
     value: 0.177
     currency: HKD
     period: TTM/2025FY已批准
-    source: https://www.hkexnews.hk/listedco/listconews/sehk/2026/0825/2026082500238_c.pdf
-    page_number: 10，附注10
+    source: https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0609/2026060900584.pdf
+    page_number: 1，末期股息更新，已于7月8日支付
     confidence: A
     report_period: 2025FY已批准；2026H1披露
   total_shares:
@@ -196,36 +196,36 @@ core_financial_data:
     confidence: S
     report_period: '2025-12-31'
   share_price:
-    value: 4.03
+    value: 3.9
     currency: HKD
-    date: '2026-09-04'
-    source: https://qt.gtimg.cn/q=hk00506
-    quote_timestamp: 2026/09/04 16:08:06
+    date: '2026-12-18'
+    source: https://web.ifzq.gtimg.cn/appstock/app/fqkline/get?param=hk00506,day,2026-12-18,2026-12-18,10,
+    quote_timestamp: 2026/12/18 收市
   market_cap:
-    value: 9648398323.684692
+    value: 9337268759.794
     unit: RMB
     calculation: shares * price * fx
   calculated_metrics:
     immediate_net_cash:
       value: 4481205000
-      market_cap_ratio: 0.4644506631737652
+      market_cap_ratio: 0.47992674467031954
       notes: 现金等价物已经排除受限款；45.49480亿元减租赁0.68275亿元，不重复扣受限款。合并现金不等于可自由分红。
     conservative_immediate_net_cash:
       value: 3691205000
-      market_cap_ratio: 0.3825717882043598
+      market_cap_ratio: 0.3953195623857438
       notes: 即时净现金再扣关联财务公司存款及其他低流动性现金。
     net_cash:
       value: 4481205000
-      market_cap_ratio: 0.4644506631737652
+      market_cap_ratio: 0.47992674467031954
       notes: 附注24受限扣除前总额减受限及租赁负债；无已核实追加长期定存。
     fcf:
       value: 2168793000
     fcf_yield:
-      value: 0.22478269731838196
+      value: 0.2322727401120405
     fcf_multiple_market:
-      value: 4.448740992655681
+      value: 4.305283519355883
     fcf_multiple_ex_cash:
-      value: 2.3825202883284353
+      value: 2.239062815028637
     multi_period_fcf:
       method: THREE_YEAR_AVERAGE
       periods:
@@ -242,15 +242,16 @@ core_financial_data:
         source: '2025_annual_report: https://www.hkexnews.hk/listedco/listconews/sehk/2026/0428/2026042802674_c.pdf'
         page_number: 99—101
       average_value: 2007762000
-      market_cap_yield: 0.20809277691939673
+      market_cap_yield: 0.2150266905291702
     dividend_yield:
-      value: 0.04392059553349875
+      value: 0.045384615384615384
     static_pe:
-      value: 11.193453032693432
+      value: 10.83250046381583
     ttm_net_profit:
       value: 907205000
     ttm_pe:
-      value: 10.635301088160551
+      value: 10.292347109853234
+    basis: 完整 FY2025 年度与 2026-12-18 市值，最新滚动现金与中期余额另见 current_review
   related_party_cash_pool_loan:
     value: 390000000
     unit: RMB
@@ -315,7 +316,7 @@ validation_checklist:
 confidence_downgrade_reasons:
 - 年度核心数据S级，中期业绩公告A，行情汇率B。
 - 维护性CAPEX未拆分，维护性FCF不可可靠计算，不使用估计决策。
-- 最新完整中期现金流、母公司现金上划及关联贷款回收未闭环；质量例外不激活。
+- 已核对中报现金流和9月底现金余额。合资层上划、关联贷款收回、设备更新及扩张拆分未知。
 - 校验器未区分受限款是否已扣除；本文件按年报附注24去重，不能仅凭校验通过认定现金可分配。
 confirmation:
   i_confirm:
@@ -323,7 +324,7 @@ confirmation:
   - 计算过程已复核
   - 未把广义现金冒充随时可用现金
   analyst_signature: Codex
-  validation_date: '2026-09-05'
+  validation_date: '2026-12-19'
 research_decision:
   status: SIMULATED_HOLD_USER_AUTHORIZED
   quality_exception_active: false
@@ -334,7 +335,7 @@ research_decision:
   execution_enabled: false
   legacy_thresholds_active: false
   price_ceiling_veto_active: false
-  legacy_rules_note: 旧3.54/3.93价格和2%/5%仓位及12/15倍退出方案暂停适用；第八节优先，估值情景不是执行指令。
+  legacy_rules_note: 旧3.54/3.93及旧仓位分档暂停适用。第九节为原授权，顶部 r13 为当前复核，不修改模拟账本。
   peer_comparison_confidence: B; preliminary market context only; not annual-report-reconciled
   target_weight: 0.1
   actual_weight_at_entry: 0.09297878306848267
@@ -345,3 +346,178 @@ research_decision:
   sell_pe: 14
   sell_trigger_hkd: 5.31
   execution_note: 已记录参考价模拟买入；非真实成交；execution_enabled=false仅指未实现完整新策略自动执行，不代表现有价格卖出引擎停用。
+current_review:
+  revision: 2026-12-19-r13
+  unit: 亿元人民币，股本亿股，股价港元
+  action: 持有，不追加
+  next_review: '2026-12-30'
+  basis: 现金表截至2026年6月30日，9月仅作独立交叉核对。2025FY+2026H1-2025H1
+  market_cap: 93.3726876
+  shares: 27.97223396
+  ttm_profit: 9.07205
+  group_profit: 15.06668
+  operating:
+  - 32.29308
+  - 17.61432
+  - 18.81448
+  capex:
+  - 10.60515
+  - 4.3757
+  - 3.30845
+  operating_ttm: 31.09292
+  capex_ttm: 11.6724
+  fcf_ttm: 19.42052
+  working_capital_release: 7.17852
+  lease_principal: 0.53554
+  nci_paid: 6.45203
+  nci_open: 5.61222
+  nci_declared: 1.3621
+  nci_close: 0.52229
+  normalized_group: 11.70646
+  normalized_after_paid: 5.25443
+  cash_equivalents: 58.98074
+  restricted_outside: 0.0116
+  leases: 0.55186
+  net_cash: 58.42888
+  reserves:
+    related: 8
+    equipment_deposits: 5.3165
+    relocation: 1.4
+    final: 4.30772
+    minority_due: 0.52229
+  after_reserves: 38.88237
+  equipment_due: 2.33496
+  capital_commitments: 1.43025
+  sep_cash_only: 58.365
+  proposed_finance_company_cap: 20
+  full_cap_increment: 12
+  three_year_after_paid:
+  - 13.22
+  - 12.03922
+  - 0.59979
+  historical_payouts:
+  - 3.37361
+  - 4.13989
+  - 4.27608
+  PIT_valuation: 港交所披露后的下一个交易日使用。2018年中期缺同币种全年利润，PE空缺。金额千元。
+  sources:
+  - https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0917/2026091700945.pdf
+  - https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1209/2026120900407_c.pdf
+  - https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1201/2026120102957_c.pdf
+  valuation_history:
+  - published: '2026-08-25'
+    attributable_ttm: 907205
+    attributable_nav: 7088648
+    currency: CNY
+    source: https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0825/2026082500238_c.pdf
+  - published: '2026-03-24'
+    attributable_ttm: 861968
+    attributable_nav: 6896338
+    currency: CNY
+    source: https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0324/2026032400190_c.pdf
+  - published: '2025-08-26'
+    attributable_ttm: 873148
+    attributable_nav: 6611848
+    currency: CNY
+    source: https://www1.hkexnews.hk/listedco/listconews/sehk/2025/0826/2025082600350_c.pdf
+  - published: '2025-03-25'
+    attributable_ttm: 860535
+    attributable_nav: 6461978
+    currency: CNY
+    source: https://www1.hkexnews.hk/listedco/listconews/sehk/2025/0325/2025032500230_c.pdf
+  - published: '2024-08-28'
+    attributable_ttm: 797199
+    attributable_nav: 6166675
+    currency: CNY
+    source: https://www1.hkexnews.hk/listedco/listconews/sehk/2024/0828/2024082800210_c.pdf
+  - published: '2024-03-19'
+    attributable_ttm: 832577
+    attributable_nav: 6015432
+    currency: CNY
+    source: https://www1.hkexnews.hk/listedco/listconews/sehk/2024/0319/2024031900186_c.pdf
+  - published: '2023-08-28'
+    attributable_ttm: 778948
+    attributable_nav: 5783465
+    currency: CNY
+    source: https://www1.hkexnews.hk/listedco/listconews/sehk/2023/0828/2023082800216_c.pdf
+  - published: '2023-03-29'
+    attributable_ttm: 659836
+    attributable_nav: 5520216
+    currency: CNY
+    source: https://www1.hkexnews.hk/listedco/listconews/sehk/2023/0329/2023032900276_c.pdf
+  - published: '2022-08-23'
+    attributable_ttm: 649365
+    attributable_nav: 5341878
+    currency: CNY
+    source: https://www1.hkexnews.hk/listedco/listconews/sehk/2022/0823/2022082300173_c.pdf
+  - published: '2022-03-29'
+    attributable_ttm: 572415
+    attributable_nav: 5157431
+    currency: CNY
+    source: https://www1.hkexnews.hk/listedco/listconews/sehk/2022/0329/2022032900358_c.pdf
+  - published: '2021-08-24'
+    attributable_ttm: 572932
+    attributable_nav: 5108114
+    currency: CNY
+    source: https://www1.hkexnews.hk/listedco/listconews/sehk/2021/0824/2021082400382_c.pdf
+  - published: '2021-03-23'
+    attributable_ttm: 498734
+    attributable_nav: 4953921
+    currency: CNY
+    source: https://www1.hkexnews.hk/listedco/listconews/sehk/2021/0323/2021032300263_c.pdf
+  - published: '2020-08-25'
+    attributable_ttm: 457839
+    attributable_nav: 4747739
+    currency: CNY
+    source: https://www1.hkexnews.hk/listedco/listconews/sehk/2020/0825/2020082500396_c.pdf
+  - published: '2020-03-24'
+    attributable_ttm: 417789
+    attributable_nav: 4540467
+    currency: CNY
+    source: https://www1.hkexnews.hk/listedco/listconews/sehk/2020/0324/2020032400328_c.pdf
+  - published: '2019-08-27'
+    attributable_ttm: 358799
+    attributable_nav: 4412978
+    currency: CNY
+    source: https://www1.hkexnews.hk/listedco/listconews/sehk/2019/0827/ltn20190827058_c.pdf
+  - published: '2019-03-26'
+    attributable_ttm: 320858
+    attributable_nav: 4218912
+    currency: CNY
+    source: https://www1.hkexnews.hk/listedco/listconews/sehk/2019/0326/ltn20190326250_c.pdf
+  - published: '2018-08-28'
+    attributable_ttm: null
+    attributable_nav: 4154037
+    currency: CNY
+    source: https://www1.hkexnews.hk/listedco/listconews/sehk/2018/0828/ltn20180828176_c.pdf
+  - published: '2018-03-27'
+    attributable_ttm: 1774686
+    attributable_nav: 4448554
+    currency: HKD
+    source: https://www1.hkexnews.hk/listedco/listconews/sehk/2018/0327/ltn20180327278_c.pdf
+  - published: '2017-08-29'
+    attributable_ttm: 639169
+    attributable_nav: 6327283
+    currency: HKD
+    source: https://www1.hkexnews.hk/listedco/listconews/sehk/2017/0829/ltn20170829198_c.pdf
+  - published: '2017-03-28'
+    attributable_ttm: 499735
+    attributable_nav: 5461081
+    currency: HKD
+    source: https://www1.hkexnews.hk/listedco/listconews/sehk/2017/0328/ltn20170328243_c.pdf
+  - published: '2016-08-23'
+    attributable_ttm: 581861
+    attributable_nav: 5914022
+    currency: HKD
+    source: https://www1.hkexnews.hk/listedco/listconews/sehk/2016/0823/ltn20160823115_c.pdf
+net_cash_coverage:
+  unit: 亿元人民币
+  balance_as_of: '2026-06-30'
+  market_as_of: '2026-12-18'
+  market: 93.3726876
+  cash:
+    广义: 58.42888
+    审慎: 38.88237
+    新限用满与设备压力: 23.11716
+  before_payout: 5.25443
+  payout: 4.30772

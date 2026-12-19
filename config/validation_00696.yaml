@@ -222,11 +222,11 @@ core_financial_data:
     source: 2026_interim_report_dividend_note
     page_number: 附注5.k（公告第18页）；FY2025末期股息0.276元/股，2026-06-26经股东会批准
   dividend_per_share_for_yield:
-    value: 0.32198
+    value: 0.31734
     currency: HKD
     period: 2025FY已批准
-    source: 2026_interim_report_dividend_note_and_annual_report
-    page_number: 附注5.k（公告第18页）；0.276元人民币/0.8572
+    source: https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0626/2026062601872_c.pdf
+    page_number: 第1页，2026年6月26日末期股息更新
     confidence: B
     notes: FY2025唯一年度股息为末期0.276元/股（无中期息）；2026H1董事会不建议派发中期股息
   total_shares:
@@ -280,8 +280,8 @@ core_financial_data:
       method: NOT_AVAILABLE
       unavailable_reason: 最新中报FCF不可可靠计算；本配置保留年度基线与历史年份，不在最新中报指标中合并伪精确TTM。
     dividend_yield:
-      value: 0.03861
-      notes: 0.32198港币/8.34港币；税前口径，不含港股通红利税
+      value: 0.03805
+      notes: 0.31734港币/8.34港币；税前口径，不含港股通红利税
     static_pe:
       value: 8.934
       notes: 市值/2025FY归母净利润
