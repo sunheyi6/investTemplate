@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""审计分析报告的模板版本和最小输出契约。"""
+# -*- coding: utf-8 -*-
+"""审计 V5.5.24-r13 及存量报告的模板版本和最小输出契约。"""
 
 from __future__ import annotations
 
@@ -16,6 +17,10 @@ ROOT = Path(__file__).resolve().parents[1]
 REPORT_DIR = ROOT / "analysis-reports"
 VERSION_FILE = ROOT / "config" / "template-version.yaml"
 VERSION_PATTERN = re.compile(r"V5\.5\.\d+")
+VERSION_DECLARATION = re.compile(
+    r"^[ \t|*]*模板版本[ \t*]*[|：:][^|\n]*?V5\.5\.\d+[^|\n]*",
+    re.MULTILINE,
+)
 R6_REVISION_PATTERN = re.compile(
     r"(?:2026-09-06-r6|V5\.5\.24-r6)",
     re.IGNORECASE,
@@ -25,11 +30,25 @@ R7_REVISION_PATTERN = re.compile(
     re.IGNORECASE,
 )
 R8_REVISION_PATTERN = re.compile(r"(?:2026-12-13-r8|V5\.5\.24-r8)\b", re.IGNORECASE)
+R9_REVISION_PATTERN = re.compile(r"(?:2026-12-19-r9|V5\.5\.24-r9)\b", re.IGNORECASE)
+R10_REVISION_PATTERN = re.compile(r"(?:2026-12-19-r10|V5\.5\.24-r10)\b", re.IGNORECASE)
+R13_REVISION_PATTERN = re.compile(r"(?:2026-12-19-r13|V5\.5\.24-r13)\b", re.IGNORECASE)
+R12_REVISION_PATTERN = re.compile(r"(?:2026-12-19-r12|V5\.5\.24-r12)\b", re.IGNORECASE)
+R11_REVISION_PATTERN = re.compile(r"(?:2026-12-19-r11|V5\.5\.24-r11)\b", re.IGNORECASE)
 STRATEGY_ROW = re.compile(r"^\s*\|[ \t]*投资策略[ \t]*\|[ \t]*([^|\n]+)\|", re.MULTILINE)
 INDEX_FIELDS = (
     "数据截止日", "编制规则", "回报来源", "历史位置", "产品折溢价",
     "组合风险预算", "执行计划", "证伪条件", "下次复核日",
 )
+R9_INDEX_FIELDS = ("持仓穿透", "现金分配", "追加依据")
+R9_STOCK_FIELDS = ("分配可持续性", "退出能力")
+R13_STOCK_FIELDS = ("护城河与股东受益", "仓位口径")
+R12_STOCK_FIELDS = (
+    "价格与偿债", "资金来源与替代", "股东可得现金",
+    "观察仓与证伪", "分位与绝对价值", "账户与样本验证",
+)
+R11_STOCK_FIELDS = ("左侧买入判断", "等待的代价")
+R10_STOCK_FIELDS = ("关联方资源供给", "净现金覆盖年限", "关联方净影响", "价值发现判断")
 
 
 @dataclass
@@ -85,9 +104,18 @@ def load_current_version() -> str:
     return data["template"]["id"]
 
 
+def check_rows(text: str, labels: tuple[str, ...], audit: ReportAudit) -> None:
+    for label in labels:
+        if not re.search(rf"(?m)^[ \t]*\|[ \t]*{re.escape(label)}[ \t]*\|[ \t]*[^|\s]", text):
+            audit.errors.append(f"缺少{label}")
+
+
 def audit_report(path: Path, current_version: str) -> ReportAudit:
     text = path.read_text(encoding="utf-8")
-    match = VERSION_PATTERN.search(text)
+    # A reference in a review note must not upgrade the report's declared revision.
+    declaration = VERSION_DECLARATION.search(text)
+    version_text = declaration.group() if declaration else text
+    match = VERSION_PATTERN.search(version_text)
     version = match.group(0) if match else None
     audit = ReportAudit(path=path, version=version, current=version == current_version)
 
@@ -101,26 +129,42 @@ def audit_report(path: Path, current_version: str) -> ReportAudit:
         audit.errors.append("H1后的首个正文行必须是一句话结论")
 
     # Only an explicit, unambiguous index strategy replaces company checks.
-    r8 = R8_REVISION_PATTERN.search(text)
-    if r8:
+    revision_text = version_text if re.search(r"-r\d+\b", version_text, re.IGNORECASE) else text
+    r13 = R13_REVISION_PATTERN.search(revision_text)
+    r12 = r13 or R12_REVISION_PATTERN.search(revision_text)
+    r11 = r12 or R11_REVISION_PATTERN.search(revision_text)
+    r10 = r11 or R10_REVISION_PATTERN.search(revision_text)
+    r9 = r10 or R9_REVISION_PATTERN.search(revision_text)
+    strategy_required = r9 or R8_REVISION_PATTERN.search(revision_text)
+    if strategy_required:
         strategies = [value.strip() for value in STRATEGY_ROW.findall(text)]
         if strategies in (["长期复利型指数"], ["逆向价值型指数"]):
-            for label in INDEX_FIELDS:
-                if not re.search(rf"(?m)^[ \t]*\|[ \t]*{label}[ \t]*\|[ \t]*[^|\s]", text):
-                    audit.errors.append(f"缺少{label}")
+            check_rows(text, INDEX_FIELDS, audit)
+            if r9:
+                check_rows(text, R9_INDEX_FIELDS, audit)
             return audit
         if strategies != ["防御价值型个股"]:
             audit.errors.append("投资策略缺失、重复或无效")
+        if r9:
+            check_rows(text, R9_STOCK_FIELDS, audit)
+        if r10:
+            check_rows(text, R10_STOCK_FIELDS, audit)
+        if r11:
+            check_rows(text, R11_STOCK_FIELDS, audit)
+        if r12:
+            check_rows(text, R12_STOCK_FIELDS, audit)
+        if r13:
+            check_rows(text, R13_STOCK_FIELDS, audit)
         for label in ("历史价格分位", "估值分位", "低位偏好", "企业所有者判断"):
             if label not in text:
                 audit.errors.append(f"缺少{label}")
 
     # Revision markers opt into cumulative field checks, not financial validation.
     patterns = REQUIRED_PATTERNS.copy()
-    if r8 or R7_REVISION_PATTERN.search(text):
+    if strategy_required or R7_REVISION_PATTERN.search(revision_text):
         patterns.update(R7_REQUIRED_TEXT_PATTERNS)
         patterns.update(R6_REQUIRED_TEXT_PATTERNS)
-    elif R6_REVISION_PATTERN.search(text):
+    elif R6_REVISION_PATTERN.search(revision_text):
         patterns.update(R6_REQUIRED_TEXT_PATTERNS)
     for label, pattern in patterns.items():
         if not pattern.search(text):

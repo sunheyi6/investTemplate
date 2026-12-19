@@ -1,8 +1,8 @@
 template:
   id: "V5.5.24"
-  name: "三类投资策略与历史低位筛选版"
-  updated: "2026-12-13"
-  revision: "2026-12-13-r8"
+  name: "商业模式与持仓口径版"
+  updated: "2026-12-19"
+  revision: "2026-12-19-r13"
   data_schema_version: "V5.5.24.2"
   entrypoint: "analysis-template.md"
   chapter_dir: "template/"
@@ -10,7 +10,21 @@ template:
   archive_dir: "archive/templates/"
 
 policy:
+  moat_source: "template/15-买入与换仓复核.md#moat"
+  decision_review_source: "template/15-买入与换仓复核.md"
+  early_value_source: "template/06-估值与安全边际.md#early-value"
+  early_position_source: "template/07-决策流程与持仓管理.md#early-position"
+  related_resource_source: "template/02-央国企筛选与流派识别.md#resource-pipeline"
+  related_net_effect_source: "template/02-央国企筛选与流派识别.md#related-net-effect"
+  net_cash_coverage_source: "template/06-估值与安全边际.md#cash-coverage-years"
+  income_and_value_source: "template/07-决策流程与持仓管理.md#income-and-value"
   index_and_portfolio_source: "template/14-指数投资与组合配置.md"
+  dividend_index_source: "template/14-指数投资与组合配置.md#dividend-lookthrough"
+  renewal_cost_source: "template/06-估值与安全边际.md#renewal-cost"
+  payout_scenarios_source: "template/06-估值与安全边际.md#payout-scenarios"
+  exit_liquidity_source: "template/07-决策流程与持仓管理.md#exit-liquidity"
+  rotation_source: "template/07-决策流程与持仓管理.md#rotation"
+  drawdown_review_source: "template/07-决策流程与持仓管理.md#drawdown-review"
   stock_price_filter_source: "template/06-估值与安全边际.md#historical-entry"
 
   valuation_source_of_truth: "template/06-估值与安全边际.md"
@@ -53,6 +67,23 @@ rules:
   immediate_cash_availability_required: true
   position_limit_source: "template/07-决策流程与持仓管理.md"
   shareholder_relationship_required: true
+  related_resource_and_cost_review_when_material: true
+  income_and_value_decisions_separate: true
+  # 沿用 r11 左侧回报、压力和仓位限制。r12 的偿债核验适用于常规仓与首仓。
+  early_value:
+    operating_cash_return_min: 0.10
+    ordinary_yield_preference: 0.04
+    annual_stress_decline: 0.10
+    stress_years: 3
+    first_position_cap: 0.02
+    may_add_before_review: false
+    # 按中期经济净现金复用20%线，要求即时现金另能承受压力。
+    economic_net_cash_ratio_min: 0.20
+  net_cash_coverage:
+    annual_earnings_declines: [0, 0.05, 0.10]
+    checkpoints_years: [3, 5]
+    fixed_market_cap: true
+    is_entry_threshold: false
   star_market_and_chinext_default_exclusion: true
   historical_price_anchor_forbidden: true
   watchlist_card_projection_only: true
@@ -70,7 +101,26 @@ rules:
   ttm_earnings_yield_min: 0.10
   immediate_net_cash_to_market_cap_min: 0.20
   strong_net_cash_to_market_cap_min: 0.30
-  financing_cash_obligations_to_market_cap_max_for_entry: 0.05
+  # r12 只作复核提示和高优先级上限。普通仓与首仓另看现金到期表。
+  financing_to_market_cap_review: 0.05
+  decision_review:
+    cash_horizon_months: 12
+    new_position_pause_vhsi: 27
+    direct_stock_cap: 0.10  # 本组合默认上限，具体等级还可能更低
+    reference_investor:
+      direct_stock_cap: 0.20  # 用户转述的作者原则，只用于研究他的行为
+      denominator_confirmed: false
+      applies_to_personal_portfolio: false
+    moat_evidence_required: true
+    expansion:
+      first_ps_below: 1.2
+      store_margin_above: 0.10
+      payback_months_below: 24
+      negative_years_exclude: 2
+    separate_switch_and_add: true
+    merge_accounts_before_trade: true
+    normalize_working_capital: true
+    independent_control_required: true
   valuation_pe_and_earnings_yield_are_one_gate: true
   rank_by_gate_status_not_condition_count: true
   operating_contract_liabilities_are_not_financial_debt: true
