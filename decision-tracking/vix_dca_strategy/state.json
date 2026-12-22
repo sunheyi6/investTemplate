@@ -15,47 +15,47 @@
     "initial_capital": 100000,
     "capital_mode": "dca",
     "currency": "CNY",
-    "cash": 23.83299999999872,
-    "last_update": "2026-11-10"
+    "cash": 23.896999999998116,
+    "last_update": "2026-12-22"
   },
   "position": {
-    "shares": 38428,
-    "avg_cost": 2.341422322265015,
-    "total_cost": 89976.177,
-    "current_price": 2.428,
-    "market_value": 93303.184,
-    "unrealized_pnl": 3327.006999999998,
-    "return_pct": 3.7
+    "shares": 40482,
+    "avg_cost": 2.346131935181068,
+    "total_cost": 94976.113,
+    "current_price": 2.434,
+    "market_value": 98533.18800000001,
+    "unrealized_pnl": 3557.0750000000116,
+    "return_pct": 3.75
   },
   "daily_performance": {
-    "date": "2026-11-10",
-    "vix": 20.38,
-    "daily_pnl": -1582.75,
-    "total_pnl": 3327.01,
-    "total_return_pct": 3.7
+    "date": "2026-12-22",
+    "vix": 17.59,
+    "daily_pnl": 230.07,
+    "total_pnl": 3557.08,
+    "total_return_pct": 3.74
   },
   "statistics": {
-    "cumulative_buy": 90000.0,
+    "cumulative_buy": 95000.0,
     "cumulative_sell": 0,
-    "trade_count": 17,
-    "buy_count": 17,
+    "trade_count": 18,
+    "buy_count": 18,
     "sell_count": 0,
-    "total_invested": 90000.0,
+    "total_invested": 95000.0,
     "hold_days": 155,
-    "last_trade_date": "2026-11-10",
-    "next_trade_date": "2026-11-24"
+    "last_trade_date": "2026-12-22",
+    "next_trade_date": "2027-01-05"
   },
   "schedule": {
     "frequency": "每双周周二",
     "anchor_date": "2026-09-01",
     "upcoming_trade_dates": [
-      "2026-11-24",
-      "2026-12-08",
-      "2026-12-22",
       "2027-01-05",
-      "2027-01-19"
+      "2027-01-19",
+      "2027-02-02",
+      "2027-02-16",
+      "2027-03-02"
     ],
-    "next_trade_date": "2026-11-24"
+    "next_trade_date": "2027-01-05"
   },
   "history": {
     "vix_high": 30.61,
@@ -136,6 +136,10 @@
       {
         "date": "2026-11-10",
         "vix": 20.38
+      },
+      {
+        "date": "2026-12-22",
+        "vix": 17.59
       }
     ]
   }

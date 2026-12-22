@@ -1,37 +1,50 @@
 {
   "strategy": "VIX定投策略_纳指100",
   "version": "V2.1",
-  "last_update": "2026-11-10",
+  "last_update": "2026-12-22",
   "account": {
-    "initial_capital": 90000.0,
-    "cash": 23.83,
-    "total_assets": 93327.02
+    "initial_capital": 95000.0,
+    "cash": 23.9,
+    "total_assets": 98557.09
   },
   "position": {
     "etf_code": "513110",
     "etf_name": "纳斯达克100 ETF",
-    "shares": 38428,
-    "avg_cost": 2.341,
-    "current_price": 2.428,
-    "market_value": 93303.18,
-    "total_cost": 89976.18,
-    "unrealized_pnl": 3327.01,
-    "return_pct": 3.7
+    "shares": 40482,
+    "avg_cost": 2.346,
+    "current_price": 2.434,
+    "market_value": 98533.19,
+    "total_cost": 94976.11,
+    "unrealized_pnl": 3557.08,
+    "return_pct": 3.75
   },
   "performance": {
-    "total_pnl": 3327.01,
-    "total_return_pct": 3.7,
-    "daily_pnl": -1582.75,
-    "vix": 20.38,
-    "date": "2026-11-10"
+    "total_pnl": 3557.08,
+    "total_return_pct": 3.74,
+    "daily_pnl": 230.07,
+    "vix": 17.59,
+    "date": "2026-12-22"
   },
   "schedule": {
     "frequency": "每双周周二",
-    "last_trade_date": "2026-11-10",
-    "next_trade_date": "2026-11-24",
+    "last_trade_date": "2026-12-22",
+    "next_trade_date": "2027-01-05",
     "days_until_next": 14
   },
   "recent_trades": [
+    {
+      "date": "2026-12-22",
+      "vix": 20.38,
+      "action": "BUY",
+      "amount": 5000,
+      "shares": 2054,
+      "price": 2.434,
+      "fee": 0.5,
+      "total_cost": 4999.936000000001,
+      "cash_before": 23.83299999999872,
+      "cash_after": 23.896999999998116,
+      "label": "正常定投"
+    },
     {
       "date": "2026-11-10",
       "vix": 17.9,
@@ -132,18 +145,16 @@
       "shares": 2086,
       "price": 2.396,
       "label": "正常定投"
-    },
-    {
-      "date": "2026-07-07",
-      "vix": 15.57,
-      "action": "BUY",
-      "amount": 5000,
-      "shares": 2050,
-      "price": 2.438,
-      "label": "正常定投"
     }
   ],
   "daily_snapshots": [
+    {
+      "date": "2026-12-22",
+      "price": 2.434,
+      "pnl": 3557.08,
+      "daily_pnl": 230.07,
+      "total_return_pct": 3.74
+    },
     {
       "date": "2026-11-10",
       "price": 2.428,
@@ -206,13 +217,6 @@
       "pnl": 3630.2,
       "daily_pnl": -852.81,
       "total_return_pct": 7.26
-    },
-    {
-      "date": "2026-07-07",
-      "price": 2.438,
-      "pnl": 4483.0,
-      "daily_pnl": -292.39,
-      "total_return_pct": 9.96
     }
   ],
   "strategy_version": "V2.1",
