@@ -2,16 +2,16 @@
   "meta": {
     "template_version": "V5.5.12",
     "engine_version": "V3.1",
-    "generated_at": "2026-12-18 15:11:13",
-    "latest_trade_date": "2026-12-18"
+    "generated_at": "2026-12-23 15:55:05",
+    "latest_trade_date": "2026-12-23"
   },
   "portfolio": {
     "initial_capital": 500000.0,
-    "cash": 37004.0,
-    "market_value": 349723.0,
-    "net_value": 386727.0,
-    "total_return_pct": -22.6546,
-    "position_ratio_pct": 69.9446,
+    "cash": 31874.0,
+    "market_value": 352239.0,
+    "net_value": 384113.0,
+    "total_return_pct": -23.1774,
+    "position_ratio_pct": 70.4478,
     "positions": [
       {
         "name": "中国食品",
@@ -24,7 +24,7 @@
         "market_value": 40300.0,
         "unrealized": 0.0,
         "sell_trigger": 5.31,
-        "weight_pct": 10.4208,
+        "weight_pct": 10.4917,
         "status": "占位"
       },
       {
@@ -33,12 +33,12 @@
         "ticker": "0882.HK",
         "shares": 41000,
         "avg_cost": 2.532073,
-        "close": 1.925,
-        "change_pct": 0.5222,
-        "market_value": 78925.0,
-        "unrealized": -24889.99,
+        "close": 1.97,
+        "change_pct": 0.5102,
+        "market_value": 80770.0,
+        "unrealized": -23044.99,
         "sell_trigger": 4.5,
-        "weight_pct": 20.4085,
+        "weight_pct": 21.0277,
         "status": "实时"
       },
       {
@@ -47,12 +47,12 @@
         "ticker": "1522.HK",
         "shares": 441000,
         "avg_cost": 0.27143,
-        "close": 0.178,
-        "change_pct": 1.7143,
-        "market_value": 78498.0,
-        "unrealized": -41202.63,
+        "close": 0.174,
+        "change_pct": -0.5714,
+        "market_value": 76734.0,
+        "unrealized": -42966.63,
         "sell_trigger": 0.6,
-        "weight_pct": 20.298,
+        "weight_pct": 19.9769,
         "status": "实时"
       },
       {
@@ -61,42 +61,32 @@
         "ticker": "3320.HK",
         "shares": 17000,
         "avg_cost": 5.227059,
-        "close": 4.54,
-        "change_pct": -0.11,
-        "market_value": 77180.0,
-        "unrealized": -11680.0,
+        "close": 4.685,
+        "change_pct": 0.5365,
+        "market_value": 79645.0,
+        "unrealized": -9215.0,
         "sell_trigger": 9.0,
-        "weight_pct": 19.9572,
+        "weight_pct": 20.7348,
         "status": "实时"
       },
       {
         "name": "汇贤产业信托",
         "code": "87001",
         "ticker": "87001.HK",
-        "shares": 258000,
-        "avg_cost": 0.427597,
-        "close": 0.29,
-        "change_pct": -10.7692,
-        "market_value": 74820.0,
-        "unrealized": -35500.03,
+        "shares": 277000,
+        "avg_cost": 0.416787,
+        "close": 0.27,
+        "change_pct": -3.5714,
+        "market_value": 74790.0,
+        "unrealized": -40660.0,
         "sell_trigger": 1.0,
-        "weight_pct": 19.347,
+        "weight_pct": 19.4708,
         "status": "实时"
       }
     ]
   },
   "today_actions": [],
   "recent_actions": [
-    {
-      "date": "2026-07-10",
-      "ticker": "3320.HK",
-      "name": "华润医药",
-      "action": "BUY_ADD",
-      "price": 4.5,
-      "shares": 1000,
-      "amount": 4500.0,
-      "reason": "触发回撤5%加仓：当前价4.50低于成本价5.28的95%（5.01），按策略自动加仓"
-    },
     {
       "date": "2026-08-04",
       "ticker": "1522.HK",
@@ -286,9 +276,30 @@
       "shares": 8000,
       "amount": 2320.0,
       "reason": "加仓：当前价 0.290 低于成本价 0.432 的95%（0.410），触发回撤加仓策略"
+    },
+    {
+      "date": "2026-12-23",
+      "ticker": "87001.HK",
+      "name": "汇贤产业信托",
+      "action": "BUY_ADD",
+      "price": 0.27,
+      "shares": 19000,
+      "amount": 5130.0,
+      "reason": "加仓：当前价 0.270 低于成本价 0.428 的95%（0.406），触发回撤加仓策略"
     }
   ],
   "grouped_trades": {
+    "2026-12-23": [
+      {
+        "ticker": "87001.HK",
+        "name": "汇贤产业信托",
+        "action": "BUY_ADD",
+        "price": 0.27,
+        "shares": 19000,
+        "amount": 5130.0,
+        "reason": "加仓：当前价 0.270 低于成本价 0.428 的95%（0.406），触发回撤加仓策略"
+      }
+    ],
     "2026-12-18": [
       {
         "ticker": "87001.HK",
