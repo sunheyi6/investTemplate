@@ -1,10 +1,10 @@
 {
   "schema_version": 1,
   "strategy_version": "V2.1",
-  "signal_date": "2026-12-22",
-  "generated_at": "2026-12-22T14:56:06+08:00",
-  "vix": 17.0,
-  "vix_market_date": "2026-12-21",
+  "signal_date": "2026-12-23",
+  "generated_at": "2026-12-23T14:24:31+08:00",
+  "vix": 17.35,
+  "vix_market_date": "2026-12-22",
   "vix_source": "Cboe VIX历史收盘数据",
   "data_status": "fresh",
   "business_day_age": 1,
@@ -14,7 +14,7 @@
   "action_text": "今天不是定投日，无需操作",
   "action_amount": 0,
   "reference_amount": 5000,
-  "next_trade_date": "2026-11-24",
+  "next_trade_date": "2027-01-05",
   "tone": "normal",
   "note": "参考美国上一交易日VIX收盘值；实盘下单前检查513110溢价并使用限价单。"
 }
