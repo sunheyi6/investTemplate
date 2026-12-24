@@ -2,8 +2,8 @@
   "template_version": "V5.5.22",
   "engine_version": "V3.1",
   "initial_capital": 500000.0,
-  "cash": 31874.0,
-  "last_trade_date": "2026-12-23",
+  "cash": 29014.0,
+  "last_trade_date": "2026-12-24",
   "positions": {
     "1522.HK": {
       "name": "京投交通科技",
@@ -21,8 +21,8 @@
       "name": "汇贤产业信托",
       "code": "87001",
       "ticker": "87001.HK",
-      "shares": 277000,
-      "avg_cost": 0.416787,
+      "shares": 288000,
+      "avg_cost": 0.410799,
       "sell_trigger": 1.0,
       "lot_size": 1000,
       "position_type": "核心",
